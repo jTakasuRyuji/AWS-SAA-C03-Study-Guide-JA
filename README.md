@@ -1,13 +1,15 @@
-# AWS SAA-C02 学習ガイド
-このスタディガイドは、新しい AWS 認定ソリューションアーキテクト - アソシエイト試験に合格するために役立ちます。このガイドを参照しながら、以下の内容を学習するのが理想的です：
+# AWS SAA-C03 学習ガイド
+このスタディガイドは、**AWS 認定ソリューションアーキテクト - アソシエイト（SAA-C03）** 試験に合格するために役立つ日本語学習ガイドです。SAA-C02 版をベースに内容を活かしつつ、SAA-C03 の最新試験ガイド（2026年10月29日改訂 v1.1 準拠）に合わせて不足領域を補完し、サービス名称変更や非推奨・試験範囲変更もトラッキングしています。
 
-  1. Stephane Maarek 氏の <a href="https://links.datacumulus.com/aws-certified-sa-associate-coupon">Ultimate AWS Certified Solutions Architect Associate 2021 コース</a>（このリンクから常時割引が利用可能）または A Cloud Guru の <a href="https://acloud.guru/learn/aws-certified-solutions-architect-associate">AWS Certified Solutions Architect Associate SAA-C02 コース</a>
+このガイドを参照しながら、以下の内容を組み合わせて学習するのが理想的です：
+
+  1. Stephane Maarek 氏の <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/">Ultimate AWS Certified Solutions Architect Associate SAA-C03 コース</a> や AWS Skill Builder の公式試験対策コース
   2. 下記の推奨リーディングリストに含まれる主要サービスの FAQ
-  3. Tutorials Dojo の <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-amazon-practice-exams-saa-c02/">AWS Certified Solutions Architect Associate 模擬試験</a>
-  4. Andrew Brown 氏の <a href="https://www.youtube.com/watch?v=Ia-UEYYR44s">AWS Certified Solutions Architect - Associate 2020 (PASS THE EXAM!) | 広告なしコース</a>
+  3. Tutorials Dojo の <a href="https://tutorialsdojo.com/courses/aws-certified-solutions-architect-associate-practice-exams/">AWS Certified Solutions Architect Associate (SAA-C03) 模擬試験</a>
+  4. <a href="https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/">AWS 公式認定ページおよび公式練習問題集</a>
 
 *備考*:
-どこかの時点で、自分の進捗状況に不確実性があり、さらに時間が必要であると感じた場合は、AWS 試験日を延期することができます。また、<a href="https://reddit.com/r/AWSCertifications/">r/AWSCertifications</a> で進行中のディスカッションもチェックしておくと、試験のヒントや学習教材、他の受験者からのアドバイスが得られます。AWS を実際に試す前に、<a href="https://aws.amazon.com/free/?all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc">無料利用枠に含まれるもの</a>とそうでないものを把握しておくことが非常に重要です。無料利用枠に関する FAQ は<a href="https://aws.amazon.com/free/free-tier-faqs/">こちら</a>から確認できます。最後に、Udemy はコースを随時セールにしていることがよくあります。コンテンツがどれだけ緊急に必要かに応じて、Tutorials Dojo の模擬試験または Stephane Maarek 氏のコースのいずれかを購入するのを待つ価値があるかもしれません。
+どこかの時点で、自分の進捗状況に不確実性があり、さらに時間が必要であると感じた場合は、AWS 試験日を延期することができます。また、<a href="https://reddit.com/r/AWSCertifications/">r/AWSCertifications</a> で進行中のディスカッションもチェックしておくと、試験のヒントや学習教材、他の受験者からのアドバイスが得られます。AWS を実際に試す前に、<a href="https://aws.amazon.com/free/?all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc">無料利用枠に含まれるもの</a>とそうでないものを把握しておくことが非常に重要です。無料利用枠に関する FAQ は<a href="https://aws.amazon.com/free/free-tier-faqs/">こちら</a>から確認できます。
 
 
 
@@ -20,7 +22,7 @@
 
 4. <a href="#cloudfront">CloudFront</a>
 
-5. <a href="#snowball">Snowball</a>
+5. <a href="#snowball">Snowball / AWS Snow Family</a>
 
 6. <a href="#storage-gateway">Storage Gateway</a>
 
@@ -40,98 +42,109 @@
 
 14. <a href="#elastic-file-system-efs">Elastic File System (EFS)</a>
 
-15. <a href="#amazon-fsx-for-windows">Amazon FSx for Windows</a>
+15. <a href="#amazon-fsx-for-windows">Amazon FSx (Windows / Lustre / NetApp ONTAP / OpenZFS)</a>
 
-16. <a href="#amazon-fsx-for-lustre">Amazon FSx for Lustre</a>
+16. <a href="#relational-database-service-rds">Relational Database Service (RDS)</a>
 
-17. <a href="#relational-database-service-rds">Relational Database Service (RDS)</a>
+17. <a href="#aurora">Aurora</a>
 
-18. <a href="#aurora">Aurora</a>
+18. <a href="#dynamodb">DynamoDB</a>
 
-19. <a href="#dynamodb">DynamoDB</a>
+19. <a href="#redshift">Redshift</a>
 
-20. <a href="#redshift">Redshift</a>
+20. <a href="#elasticache">ElastiCache</a>
 
-21. <a href="#elasticache">ElastiCache</a>
+21. <a href="#route53">Route53</a>
 
-22. <a href="#route53">Route53</a>
+22. <a href="#elastic-load-balancers-elb">Elastic Load Balancers (ELB)</a>
 
-23. <a href="#elastic-load-balancers-elb">Elastic Load Balancers (ELB)</a>
+23. <a href="#auto-scaling">Auto Scaling</a>
 
-24. <a href="#auto-scaling">Auto Scaling</a>
+24. <a href="#virtual-private-cloud-vpc">Virtual Private Cloud (VPC)</a>
 
-25. <a href="#virtual-private-cloud-vpc"> Virtual Private Cloud (VPC)</a>
+25. <a href="#simple-queuing-service-sqs">Simple Queuing Service (SQS)</a>
 
-26. <a href="#simple-queuing-service-sqs"> Simple Queuing Service (SQS)</a>
+26. <a href="#simple-workflow-service-swf">Simple Workflow Service (SWF)</a>
 
-27. <a href="#simple-workflow-service-swf"> Simple Workflow Service (SWF)</a>
+27. <a href="#simple-notification-service-sns">Simple Notification Service (SNS)</a>
 
-28. <a href="#simple-notification-service-sns"> Simple Notification Service (SNS)</a>
+28. <a href="#kinesis">Kinesis / Data Firehose / Managed Service for Apache Flink</a>
 
-29. <a href="#kinesis"> Kinesis </a>
+29. <a href="#lambda">Lambda</a>
 
-30. <a href="#lambda"> Lambda </a>
+30. <a href="#api-gateway">API Gateway</a>
 
-31. <a href="#api-gateway"> API Gateway </a>
+31. <a href="#cloudformation">CloudFormation</a>
 
-32. <a href="#cloudformation">CloudFormation </a>
+32. <a href="#elasticbeanstalk">ElasticBeanstalk</a>
 
-33. <a href="#elasticbeanstalk">ElasticBeanstalk</a>
+33. <a href="#aws-organizations">AWS Organizations</a>
 
-34. <a href="#aws-organizations">AWS Organizations</a>
+34. <a href="#security-identity-and-governance-services">Security, Identity, and Governance Services (セキュリティ・ID・ガバナンス)</a>
 
-35. <a href="#miscellaneous">Miscellaneous</a>
+35. <a href="#data-analytics-and-purpose-built-databases">Data Analytics and Purpose-Built Databases (データ分析・専用 DB)</a>
+
+36. <a href="#migration-transfer-and-backup">Migration, Transfer, and Backup (移行・転送・バックアップ)</a>
+
+37. <a href="#cost-management-and-operations">Cost Management and Operations (コスト管理・運用管理)</a>
+
+38. <a href="#application-integration-compute-and-machine-learning">Application Integration, Compute, and Machine Learning (アプリ統合・コンピュート・ML)</a>
+
+39. <a href="#miscellaneous">Miscellaneous (その他・DR 戦略)</a>
+
+40. <a href="#service-name-changes-and-deprecation-tracking">Service Name Changes and Deprecation Tracking (サービス名変更・非推奨トラッキング)</a>
 
 
 
 ## Introduction
 
-<a href="https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate-Exam-Guide_v1.1_2019_08_27_FINAL.pdf">**The official AWS Solutions Architect - Associate (SAA-C02) exam guide**</a>
+- **公式試験ガイド（日本語）**: <a href="https://docs.aws.amazon.com/ja_jp/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html">AWS Certified Solutions Architect - Associate (SAA-C03) 試験ガイド</a>（<a href="https://docs.aws.amazon.com/ja_jp/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf">PDF 版</a>）
+- **公式試験ガイド（英語）**: <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html">AWS Certified Solutions Architect - Associate (SAA-C03) Exam Guide</a>（<a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-revisions.html">改訂履歴</a>）
 
-**編注**日本語版ドキュメントは以下の通り：
-<a href="https://d1.awsstatic.com/ja_JP/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate-Exam-Guide_v1.1_2019_08_27_FINAL.pdf">**AWS 認定ソリューションアーキテクト - アソシエイト (SAA-C02)  試験ガイド**</a>
+### 試験概要 (SAA-C03):
+| 項目 | 内容 |
+| --- | --- |
+| 試験時間 | 130 分 |
+| 問題数 | 65 問（採点対象 50 問 ＋ 採点対象外 15 問） |
+| 出題形式 | 択一選択問題 / 複数選択問題 |
+| 合格スコア | 720 / 1,000（100〜1,000 の換算スコア） |
+| 受験料 | 150 USD |
+| 推奨経験 | AWS のサービスを用いたクラウドソリューション設計の実務経験 1 年以上 |
 
 ### Exam Content Breakdown:
-![image](https://github.com/jTakasuRyuji/AWS-SAA-C02-Study-Guide-JA/assets/8042749/23673040-d368-4894-a05f-cc8c83d508aa)
 
-#### 分野 1: レジリエントアーキテクチャの設計 
+| 分野 | 内容 | 配点比率 |
+| --- | --- | --- |
+| 分野 1 | セキュアなアーキテクチャの設計 | **30%** |
+| 分野 2 | レジリエントなアーキテクチャの設計 | **26%** |
+| 分野 3 | 高パフォーマンスなアーキテクチャの設計 | **24%** |
+| 分野 4 | コストを最適化したアーキテクチャの設計 | **20%** |
 
- 1.1 多層アーキテクチャソリューションの設計 
+#### 分野 1: セキュアなアーキテクチャの設計 (30%)
 
- 1.2 可用性の高いアーキテクチャやフォールトトレラントなアーキテクチャの設計 
+- タスク 1.1: AWS リソースへのセキュアなアクセスを設計する
+- タスク 1.2: セキュアなワークロードとアプリケーションを設計する
+- タスク 1.3: 適切なデータセキュリティ管理を判断する
 
- 1.3 AWS のサービスを使用したデカップリングメカニズムの設計 
+#### 分野 2: レジリエントなアーキテクチャの設計 (26%)
 
- 1.4 適切な回復力のあるストレージの選択 
+- タスク 2.1: スケーラブルで疎結合なアーキテクチャを設計する
+- タスク 2.2: 高可用性および/または耐障害性のあるアーキテクチャを設計する
 
+#### 分野 3: 高パフォーマンスなアーキテクチャの設計 (24%)
 
-#### 分野 2: 高パフォーマンスアーキテクチャの設計 
+- タスク 3.1: 高パフォーマンスでスケーラブルな**ストレージ**ソリューションを選択する
+- タスク 3.2: 高パフォーマンスで伸縮自在な**コンピューティング**ソリューションを設計する
+- タスク 3.3: 高パフォーマンスな**データベース**ソリューションを選択する
+- タスク 3.4: 高パフォーマンスでスケーラブルな**ネットワーク**アーキテクチャを選択する
+- タスク 3.5: 高パフォーマンスな**データ取り込みと変換**のソリューションを選択する
 
- 2.1 ワークロードに対する伸縮自在でスケーラブルな**コンピューティング**ソリューションの識別 
+#### 分野 4: コストを最適化したアーキテクチャの設計 (20%)
 
- 2.2 ワークロードに対するパフォーマンスとスケーラブルな**ストレージ**ソリューションの選択 
-
- 2.3 ワークロードに対するパフォーマンスが高い**ネットワーキング**ソリューションの選択 
-
- 2.4 ワークロードに対するパフォーマンスの高い**データベース** ソリューションの選択 
-
-
-#### 分野 3: セキュアなアプリケーションとアーキテクチャの設計
-
- 3.1 AWS リソースへのセキュアなアクセスの設計 
-
- 3.2 セキュアなアプリケーション階層の設計 
-
- 3.3 適切なデータセキュリティオプションの選択 
-
-
-#### 分野 4: コスト最適化アーキテクチャの設計 
-
- 4.1 コスト効率が高い**ストレージ**ソリューションの識別 
-
- 4.2 コスト効率が高い**コンピューティング**および**データベース** サービスの識別 
-
- 4.3 コスト最適化**ネットワーク**アーキテクチャの設計 
+- タスク 4.1: コストを最適化した**ストレージ**ソリューションを設計する
+- タスク 4.2: コストを最適化した**コンピューティング**ソリューションを設計する
+- タスク 4.3: コストを最適化した**データベース**ソリューションを設計する
+- タスク 4.4: コストを最適化した**ネットワーク**アーキテクチャを設計する
 
 
 
@@ -143,31 +156,37 @@
 
   2. <a href="https://aws.amazon.com/vpc/faqs/">Amazon VPC FAQs</a>
 
-  3. <a href="https://aws.amazon.com/autoscaling/faqs/"> AWS Autoscaling FAQs</a>
+  3. <a href="https://aws.amazon.com/autoscaling/faqs/">AWS Auto Scaling FAQs</a>
 
   4. <a href="https://aws.amazon.com/ec2/faqs/">Amazon EC2 FAQs</a>
 
-  5. <a href="https://aws.amazon.com/ec2/autoscaling/faqs/"> Amazon EC2 Auto Scaling FAQs </a>
+  5. <a href="https://aws.amazon.com/ec2/autoscaling/faqs/">Amazon EC2 Auto Scaling FAQs</a>
 
   6. <a href="https://aws.amazon.com/ebs/faqs/">Amazon EBS FAQs</a>
 
-  7. <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html"> Elastic network interfaces</a>
+  7. <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html">Elastic Network Interfaces (ENI)</a>
 
   8. <a href="https://aws.amazon.com/s3/faqs/">Amazon S3 FAQs</a> 
   
-  9. <a href="https://aws.amazon.com/elasticloadbalancing/faqs/"> Elastic Load Balancing FAQs</a>
+  9. <a href="https://aws.amazon.com/elasticloadbalancing/faqs/">Elastic Load Balancing FAQs</a>
 
-  10. <a href="https://aws.amazon.com/route53/faqs/"> Amazon Route 53 FAQs</a>
+  10. <a href="https://aws.amazon.com/route53/faqs/">Amazon Route 53 FAQs</a>
 
-  11. <a href="https://aws.amazon.com/storagegateway/faqs/"> AWS Storage Gateway FAQs</a>
+  11. <a href="https://aws.amazon.com/storagegateway/faqs/">AWS Storage Gateway FAQs</a>
 
-  12. <a href="https://aws.amazon.com/efs/faq/"> Amazon EFS FAQs</a>
+  12. <a href="https://aws.amazon.com/efs/faq/">Amazon EFS FAQs</a>
 
   13. <a href="https://aws.amazon.com/fsx/windows/faqs/">Amazon FSx for Windows File Server FAQs</a>
 
   14. <a href="https://aws.amazon.com/fsx/lustre/faqs/">Amazon FSx for Lustre FAQs</a>
   
   15. <a href="https://aws.amazon.com/organizations/faqs/">AWS Organizations FAQs</a>
+
+  16. <a href="https://aws.amazon.com/transit-gateway/faqs/">AWS Transit Gateway FAQs</a>
+
+  17. <a href="https://aws.amazon.com/eventbridge/faqs/">Amazon EventBridge FAQs</a>
+
+  18. <a href="https://aws.amazon.com/datasync/faqs/">AWS DataSync FAQs</a>
 
 ## Identity Access Management (IAM)
 
@@ -290,25 +309,34 @@ S3にアップロードされたデータは、複数のファイルや施設に
 - 新しいファイルをアップロードし、バージョン管理を有効にすると、以前のバージョンのプロパティは継承されません。
 
 ### S3 Storage Classes:
-**S3 Standard** - 99.99%の可用性と11 9sの耐久性。このクラスのデータは、複数の施設の複数のデバイスに冗長的に保存され、同時に2つのデータセンターの障害に耐えられるように設計されています。
+**S3 Standard** - 99.99% の可用性と 11 9s（99.999999999%）の耐久性。このクラスのデータは、複数の施設の複数のデバイスに冗長的に保存され、同時に 2 つのデータセンターの障害に耐えられるように設計されています。
 
-**S3 Infrequently Accessed (IA)** - 必要な頻度は低いが、必要なときに素早く利用できるデータ用。保管料は安いが、検索には料金がかかる。
+**S3 Express One Zone** - 単一 AZ 内で一桁ミリ秒の超低レイテンシーアクセスを提供する高性能ストレージクラス。頻繁にアクセスされるレイテンシー重視のワークロード（AI/ML 学習、インタラクティブ分析など）に適しています。
 
-**S3 One Zone Infrequently Accessed（従来のRRS/Reduced Redundancy Storageの改良版）** - IAの低コストが必要だが、高可用性は必要ない場合。高可用性（HA）を必要としないため、さらに安価です。
+**S3 Standard-Infrequent Access (Standard-IA)** - アクセス頻度は低いが、必要なときに素早く利用できるデータ用。保管料は安いが、データ取り出しに料金がかかります。
 
-**S3インテリジェント・ティアリング** - 組み込みのML/AIを使用して、最も費用対効果の高いストレージクラスを決定し、データを自動的に適切な階層に移動します。運用上のオーバーヘッドやパフォーマンスへの影響はありません。
+**S3 One Zone-Infrequent Access (One Zone-IA)** - IA の低コストが必要だが、複数 AZ にわたる高可用性は必要ない場合（再生成可能なデータや二次バックアップなど）。単一 AZ 保存のためさらに安価です。
 
-**S3 Glacier** - データ・アーカイブ用の低コストのストレージ・クラス。このクラスは、検索があまり必要とされない純粋な保存用である。検索時間は数分から数時間です。デフォルトの検索時間をどの程度許容できるかによって、検索方法が異なります：
+**S3 Intelligent-Tiering** - アクセス頻度に応じてデータを自動的に最も費用対効果の高いアクセス階層（頻繁・低頻度・アーカイブインスタントアクセス、およびオプションでアーカイブ・ディープアーカイブ）へ移動します。取り出し料金やパフォーマンスへの影響はありません。
 
-    迅速： 1～5分ですが、このオプションは最も高額です。
-    標準：復元に3～5時間かかります。
-    バルク：5～12時間。このオプションは最もコストが低く、大規模なデータセットに適しています。
+**S3 Glacier Instant Retrieval** - 四半期に 1 回程度のアクセス頻度で、ミリ秒単位の即時取り出しが必要なアーカイブデータ向け。
 
-上記のExpeditedの期間は、AWS全体で異常に需要が高い稀な状況では長くなる可能性があります。どのような状況においてもGlacierデータへの迅速なアクセスが絶対に必要な場合は、*Provisioned Capacity*を購入する必要があります。Provisioned Capacityは、Expedited検索が常に1～5分の時間制約内で動作することを保証します。
+**S3 Glacier Flexible Retrieval（旧名称: S3 Glacier）** - データアーカイブ用の低コストストレージクラス。取り出し時間は数分から数時間で、以下の 3 つの取り出しオプションがあります：
 
-**S3 Deep Glacier** - 最も低コストのS3ストレージで、検索には12時間かかる。
+    迅速 (Expedited)： 1〜5 分ですが、このオプションは最も高額です。
+    標準 (Standard)：復元に 3〜5 時間かかります。
+    バルク (Bulk)：5〜12 時間。このオプションは最もコストが低く、大規模なデータセットに適しています。
+
+上記の Expedited の期間は、AWS 全体で異常に需要が高い稀な状況では長くなる可能性があります。どのような状況においても Glacier データへの迅速なアクセスが絶対に必要な場合は、*Provisioned Capacity* を購入する必要があります。Provisioned Capacity は、Expedited 検索が常に 1〜5 分の時間制約内で動作することを保証します。
+
+**S3 Glacier Deep Archive（旧表記: S3 Deep Glacier）** - 最も低コストの S3 ストレージで、長期保存（年 1〜2 回程度のアクセス）向け。取り出しには標準で 12 時間、バルクで 48 時間かかります。
 
 <img width="1246" alt="storage_types" src="https://user-images.githubusercontent.com/13093517/83919060-e1247180-a747-11ea-9336-e92ee163ac7a.png">
+
+> **S3 Object Lock / S3 Access Points / S3 Storage Lens (SAA-C03 頻出機能)**:
+> - **S3 Object Lock**: WORM（Write-Once-Read-Many）モデルでオブジェクトの上書き・削除を一定期間または無期限に防止する機能（コンプライアンスモード / ガバナンスモード）。バージョニングが必須です。
+> - **S3 Access Points**: 共有データセットを持つ単一バケットに対して、アプリケーションやチームごとに専用のホスト名とアクセスポリシーを割り当て、大規模なアクセス管理を簡素化します。
+> - **S3 Storage Lens**: 組織全体の S3 ストレージ使用量やアクティビティ傾向を可視化し、コスト最適化やデータ保護の推奨事項を提供する分析ツールです。
 
 ### S3 Encryption:
 S3データは、転送中と静止時の両方で暗号化できる。
@@ -318,15 +346,16 @@ S3データは、転送中と静止時の両方で暗号化できる。
 **Encryption At Rest**： S3内の不動データが暗号化されている場合。誰かがサーバーに侵入しても、そのサーバー内の暗号化された情報にアクセスすることはできない。静止時の暗号化は、サーバーサイドかクライアントサイドのどちらかで行われる。サーバーサイドとは、S3がデータをディスクに書き込む際に暗号化し、アクセス時に復号化することです。クライアントサイドは、あなたが個人的にオブジェクトを暗号化し、その後S3にアップロードすることです。
 
 AWSがサポートするサーバーサイドでは、以下の方法で暗号化できる：
-- S3 Managed Keys / SSE - S3 (server side encryption S3 )** - Amazonが自動的に暗号化と復号鍵を管理する場合。このシナリオでは、使いやすさと引き換えに、アマゾンに若干のコントロールを譲ることになる。
-- AWS鍵管理サービス/SSE - KMS** - アマゾンとあなたの両方が暗号化と復号化の鍵を一緒に管理する場合。
-- Server Side Encryption w/ customer provided keys / SSE - C** - 自分が管理する自分の鍵をアマゾンに渡す場合。このシナリオでは、より多くのコントロールと引き換えに、使いやすさを譲歩することになる。
+- **S3 Managed Keys / SSE-S3 (Server-Side Encryption with Amazon S3-Managed Keys)** - Amazonが自動的に暗号化と復号鍵を管理する場合（現在は新規アップロードされるすべてのオブジェクトでデフォルト有効）。
+- **AWS Key Management Service / SSE-KMS** - AWS KMS を使用して鍵を管理する場合。CloudTrail による鍵の使用監査や、アクセス制御ポリシーの細かな設定が可能です。
+- **Dual-Layer Server-Side Encryption with AWS KMS / DSSE-KMS** - 高度なコンプライアンス要件向けに 2 層の暗号化を適用します。
+- **Server-Side Encryption with Customer-Provided Keys / SSE-C** - 自分が管理する自分の鍵をアマゾンに渡す場合。このシナリオでは、より多くのコントロールと引き換えに、使いやすさを譲歩することになる。
 
 ### S3 Versioning:
 - バージョニングが有効な場合、S3は全ての書き込みや削除を含むオブジェクトの全てのバージョンを保存する。
 - コンテンツを暗黙のうちにバックアップし、人為的なミスがあった場合に簡単にロールバックできる素晴らしい機能だ。
 - これはGitに似ていると考えることができる。
-- 一度バケツでバージョニングを有効にすると、無効にすることはできません。
+- 一度バケツでバージョニングを有効にすると、無効にすることはできません（一時停止のみ可能）。
 - バージョニングはライフサイクルルールと統合されているので、バージョンに基づいてデータを期限切れにしたり移行したりするルールを設定することができます。
 - バージョニングにはMFA削除機能もあり、さらなるセキュリティレイヤーを提供する。
 
@@ -336,10 +365,10 @@ AWSがサポートするサーバーサイドでは、以下の方法で暗号�
 - ライフサイクルルールはオブジェクトの現在のバージョンと以前のバージョンの両方に適用できる。
 
 ### S3 クロスリージョンレプリケーション：
-- クロスリージョンレプリケーションはバージョニングが有効な場合にのみ機能する。
-- クロスリージョンレプリケーションが有効な場合、既存のデータは転送されません。元のバケットへの新規アップロードのみがレプリケートされます。それ以降の更新はすべてレプリケートされます。
+- クロスリージョンレプリケーション（CRR）および同一リージョンレプリケーション（SRR）はバージョニングが有効な場合にのみ機能する。
+- レプリケーションが有効な場合、既存のデータはデフォルトでは転送されません（既存オブジェクトをコピーするには S3 バッチレプリケーションを使用します）。元のバケットへの新規アップロードおよび以降の更新がレプリケートされます。
 - あるバケットの内容を別のバケットにレプリケートするとき、必要であればコンテンツの所有者を実際に変更することができます。また、複製されたコンテンツのある新しい Bucket のストレージ階層を変更することもできます。
-- 元の Bucket でファイルが削除された場合（バージョン管理によって真の削除ができないため、削除マーカーによって）、その削除はレプリケートされません。
+- 元の Bucket でファイルが削除された場合（バージョン管理によって真の削除ができないため、削除マーカーによって）、デフォルトではその削除マーカーはレプリケートされません（オプションで有効化可能）。
 
 ### S3転送アクセラレーション：
 - 転送アクセラレーションは、オリジンでの遅いアップロードやダウンロードではなく、CDNが存在するポイント（エッジロケーションと呼ばれる）でデータを送受信することで、CloudFrontネットワークを利用します。
@@ -348,13 +377,14 @@ AWSがサポートするサーバーサイドでは、以下の方法で暗号�
 
 ### S3 イベント通知：
 Amazon S3の通知機能により、バケット内で特定のイベントが発生した際に通知を受信・送信することができます。通知を有効にするには、まず Amazon S3 に発行させたいイベント（新しいオブジェクトが追加された、古いオブジェクトが削除されたなど）と、Amazon S3 にイベント通知を送信させたい宛先を設定する必要があります。Amazon S3はイベントを発行できる以下の送信先をサポートしています：
-- Amazon Simple Notification Service (Amazon SNS)** - 購読しているエンドポイントやクライアントへのメッセージの配信や送信を調整、管理するウェブサービス。
-- Amazon Simple Queue Service (Amazon SQS)** - SQS は、コンピュータ間を移動するメッセージを格納するための、信頼性が高くスケーラブルなホステッドキューを提供します。
-- AWS Lambda** - AWS Lambdaは、あなたがコードをアップロードすることができ、サービスがAWSインフラストラクチャを使用してあなたに代わってコードを実行することができる計算サービスです。Lambda関数を作成する際に、カスタムコードをパッケージ化してAWS Lambdaにアップロードする。Lambda関数をトリガーするS3イベントは、コードの入力としても機能する。
+- **Amazon Simple Notification Service (Amazon SNS)** - 購読しているエンドポイントやクライアントへのメッセージの配信や送信を調整、管理するウェブサービス。
+- **Amazon Simple Queue Service (Amazon SQS)** - SQS は、コンピュータ間を移動するメッセージを格納するための、信頼性が高くスケーラブルなホステッドキューを提供します。
+- **AWS Lambda** - AWS Lambdaは、あなたがコードをアップロードすることができ、サービスがAWSインフラストラクチャを使用してあなたに代わってコードを実行することができる計算サービスです。Lambda関数を作成する際に、カスタムコードをパッケージ化してAWS Lambdaにアップロードする。Lambda関数をトリガーするS3イベントは、コードの入力としても機能する。
+- **Amazon EventBridge** - 高度なフィルタリングルール、複数の送信先への同時ルーティング（Step Functions、Data Firehose など）、イベントのアーカイブやリプレイが可能です。
 
-### S3とElasticSearch：
-- ログファイルの保存にS3を使用している場合、ElasticSearchはログの完全な検索機能を提供し、S3バケットに保存されたデータの検索に使用できます。
-- ElasticSearchドメインをS3やLambdaと統合することができます。このセットアップでは、S3が受信した新しいログがLambdaへのイベント通知をトリガーし、Lambdaが新しいログデータに対してアプリケーションコードを実行します。コードが処理を終えると、データはElasticSearchドメインにストリーミングされ、観察できるようになります。
+### S3 と Amazon OpenSearch Service（旧名称: Amazon Elasticsearch Service）：
+- ログファイルの保存にS3を使用している場合、Amazon OpenSearch Service（旧 Amazon Elasticsearch Service）はログの完全な検索・分析機能を提供し、S3バケットに保存されたデータの検索に使用できます。
+- OpenSearch Service ドメインをS3やLambdaと統合することができます。このセットアップでは、S3が受信した新しいログがLambdaへのイベント通知をトリガーし、Lambdaが新しいログデータに対してアプリケーションコードを実行します。コードが処理を終えると、データはOpenSearch Serviceドメインにストリーミングされ、観察できるようになります。
 
 ### Maximizing S3 Read/Write Performance:
 - S3へのオブジェクトの読み書きのリクエストレートが非常に高い場合、パフォーマンスを向上させるために、プレフィックスに日付ベースのシーケンシャルネーミングを使用することができます。以前のバージョンのAWS Docsでは、オブジェクト名のプレフィックスにハッシュキーやランダムな文字列を使うことも提案されていた。 このような場合、オブジェクトの保存に使用されるパーティションがより分散されるため、オブジェクトの読み取り/書き込みパフォーマンスが向上します。
@@ -416,9 +446,9 @@ AWSのCDNサービスはCloudFrontと呼ばれている。アプリケーショ�
 - コンテンツがキャッシュされる場合、TTL（Time To Live）と呼ばれる一定の制限時間が設定されます。
 - 必要に応じて、CloudFrontは動的、静的、ストリーミング、インタラクティブなコンテンツを含むウェブサイト全体を提供することができます。
 - リクエストは常にルーティングされ、ユーザーに最も近いエッジロケーションにキャッシュされるため、CDNノードが伝播し、将来のリクエストに対して最高のパフォーマンスが保証される。
-- 配信には2つのタイプがあります： 
-  - **ウェブ配信**：ウェブサイト、通常のキャッシュアイテムなど
-  - **RTMP**：ストリーミング・コンテンツ、アドビなど
+- 配信タイプ： 
+  - **ウェブ配信（Web Distribution）**：ウェブサイト、通常のキャッシュアイテム、HTTP ベースの動画ストリーミングなど。
+  - ~~**RTMP**~~（※2020年12月に廃止済み。現在は Web ディストリビューション上の HLS / DASH などを使用します）。
 - エッジロケーションは読み取り専用ではない。それらは書き込むことができ、書き込んだ値を元に戻すことができる。
 - キャッシュされたコンテンツは手動で無効にしたり、TTLを超えてクリアすることができますが、これにはコストがかかります。
 - 特定のオブジェクトやディレクトリ全体の配布を無効にすることで、コンテンツが毎回オリジンから直接読み込まれるようにすることができます。コンテンツの無効化は、オリジンからプルされたコンテンツが正しいように見えても、同じコンテンツをエッジロケーションからプルすると正しくないように見える場合のデバッグ時にも役立ちます。
@@ -426,13 +456,12 @@ AWSのCDNサービスはCloudFrontと呼ばれている。アプリケーショ�
 - PCIやHIPAAに準拠したワークロードを実行しており、使用データをログに記録する必要がある場合は、次のようにします：
     - CloudFrontのアクセスログを有効にする。
     - CloudFront APIに送信されたリクエストをキャプチャする。
-- オリジンアクセスアイデンティティ（Origin Access Identity：OAI）は、CloudFront経由でプライベートコンテンツを共有するために使用されます。OAIは、CloudFrontディストリビューションにオリジン（例えばS3バケット）からプライベートオブジェクトを取得する許可を与えるために使用される仮想ユーザーです。
+- **オリジンアクセスコントロール（Origin Access Control：OAC）**（※旧機能の **Origin Access Identity：OAI** の後継・推奨方式）は、CloudFront 経由でのみ S3 バケットのプライベートコンテンツへアクセスを許可するために使用されます。OAC は SSE-KMS 暗号化やすべての AWS リージョンの S3 バケット、HTTP の動的リクエスト（PUT/DELETE 等）をサポートしており、新規構築では OAI ではなく OAC の使用が推奨されます。
 
 ### CloudFrontの署名付きURLと署名付きクッキー：
 - CloudFrontの署名付きURLと署名付きクッキーは同じ基本機能を提供します。これらの機能が存在するのは、インターネット経由でコンテンツを配信する多くの企業が、ドキュメント、ビジネスデータ、メディアストリーム、または特定のユーザー向けのコンテンツへのアクセスを制限したいからです。例えば、料金を支払ったユーザーはプライベートコンテンツにアクセスでき、無料層のユーザーはアクセスできないようにする必要があります。
 - CloudFrontを通じてプライベートコンテンツを提供したい場合、署名付きURLと署名付きCookieのどちらを使うか決めかねているのであれば、以下を検討してください：
   - 以下の場合は署名付きURLを使用してください：
-    - RTMPディストリビューションを使用したい。署名付きクッキーはRTMPディストリビューションではサポートされていません。
     - アプリケーションのインストール・ダウンロードなど、個々のファイルへのアクセスを制限したい。
     - ユーザがCookieをサポートしないクライアント（例えば、カスタムHTTPクライアント）を使用している。
   - 次のような場合は、署名付きクッキーを使用してください：
@@ -442,7 +471,7 @@ AWSのCDNサービスはCloudFrontと呼ばれている。アプリケーショ�
 ## Snowball
 
 ### Snowball の概要:
-Snowballは、大量のデータをAWSに移行するための巨大な物理ディスクである。ペタバイトスケールのデータ転送ソリューションだ。Snowballのような大きなディスクを使うことで、ネットワークコストの高さ、転送時間の長さ、セキュリティ上の懸念など、一般的な大規模データ転送の問題を回避することができる。スノーボールは設計上非常に安全で、データ転送が完了すると、スノーボールからデータが消去されます。
+Snowball（**AWS Snow Family**）は、大量のデータをAWSに移行するための巨大な物理ディスクである。ペタバイトスケールのデータ転送ソリューションだ。Snowballのような大きなディスクを使うことで、ネットワークコストの高さ、転送時間の長さ、セキュリティ上の懸念など、一般的な大規模データ転送の問題を回避することができる。スノーボールは設計上非常に安全で、データ転送が完了すると、スノーボールからデータが消去されます。
 
 ### Snowball の主な詳細：
 - テラバイトから何ペタバイトものデータをAWSに安全かつ迅速に転送する必要がある場合、Snowballはデータ転送の強力な選択肢となります。
@@ -450,12 +479,13 @@ Snowballは、大量のデータをAWSに移行するための巨大な物理デ
 - 経験則として、既存のインターネット接続の空き容量を使用してAWSにデータをアップロードするのに1週間以上かかる場合は、Snowballの使用を検討する必要があります。
 - 例えば、データ転送専用に使える100Mbの接続があり、合計100TBのデータを転送する必要がある場合、その接続で転送が完了するまで100日以上かかることになる。複数のSnowballを使用すれば、同じ転送を約1週間で行うことができます。
 - 以下は、インターネット接続で同じ転送を行うのにかかる日数に基づいて、Snowballを検討すべき場合の参考例です：
-- 
+
 ![Screen Shot 2020-06-07 at 10 53 22 PM](https://user-images.githubusercontent.com/13093517/83988618-c271d680-a911-11ea-9594-a82f690a786b.png)
 
-### Snowball EdgeとSnowmobile：
-- Snowball Edgeは、AWS Lambdaと特定のEC2インスタンスタイプを経由して、コンピュート*と*ストレージ機能の両方が付属しているSnowballの特定のタイプです。これは、データがAmazonデータセンターに送られる途中で、Snowball内でコードを実行できることを意味する。これにより、遠隔地やオフラインの場所でのローカル・ワークロードのサポートが可能になり、その結果、Snowball Edgeはデータ転送サービスに限定される必要がなくなる。興味深いユースケースは旅客機だ。飛行機にはスノーボール・エッジが搭載されていることがあり、大量のフライトデータを保存したり、飛行機自身のシステムに必要な機能を計算したりすることができる。スノーボール・エッジをローカルにクラスタ化することで、パフォーマンスをさらに向上させることもできる。
-- スノーモービルはエクサバイト規模のデータ転送ソリューションです。これは100ペタバイトのデータに対応するデータ転送ソリューションで、セミトラックで運ばれる45フィートの輸送コンテナ内に収められている。数年分のデータを含むデータセンター全体をクラウドに移行したい場合、この大規模な転送は理にかなっている。
+### AWS Snow Family（Snowcone / Snowball Edge / Snowmobile）：
+- **AWS Snowcone**: Snow Family の中で最小のポータブルなエッジコンピューティング・データ転送デバイス（HDD 版 8TB / SSD 版 14TB）。スペースや電源が限られた過酷な環境での利用や、AWS DataSync エージェントを組み込んだオンラインデータ転送にも対応しています（※現在は新規発注終了・移行期）。
+- **Snowball Edge**: AWS Lambdaと特定のEC2インスタンスタイプを経由して、コンピュート*と*ストレージ機能の両方が付属しているSnowballの特定のタイプです（ストレージ最適化型・コンピューティング最適化型）。データがAmazonデータセンターに送られる途中で、Snowball内でコードを実行できるため、遠隔地やオフラインの場所でのローカル・ワークロード（航空機、船舶、工場など）をサポートできます。スノーボール・エッジをローカルにクラスタ化することで、パフォーマンスをさらに向上させることもできる。
+- **Snowmobile**（※新規受付終了）: エクサバイト規模のデータ転送ソリューション（100ペタバイト対応、セミトラックで運ばれる45フィートの輸送コンテナ）。現在は大規模転送でも複数の Snowball Edge や AWS Direct Connect / AWS DataSync の組み合わせが推奨されます。
 ![image](https://github.com/jTakasuRyuji/AWS-SAA-C02-Study-Guide-JA/assets/8042749/c91b22df-cb5e-4d04-8fc9-7d1099f68638)
 
 ## Storage Gateway
@@ -506,14 +536,17 @@ EC2はサイズ変更可能なサーバーインスタンスをスピンアッ�
 - インスタンスのステータスチェックは実行中のEC2サーバーの健全性をチェックし、システムのステータスチェックは基盤となるハイパーバイザーの健全性を監視する。システムステータスの問題に気づいたら、インスタンスを停止し、VMが新しいハイパーバイザー上で再び起動するので、インスタンスを再度起動するだけでよい（再起動は不要）。
 
 ### EC2インスタンスの価格：
-- オンデマンドインスタンス**は、時間または秒単位の固定料金に基づいています。その名の通り、必要なときにオンデマンドインスタンスを開始し、不要になったら停止することができます。長期的なコミットメントは必要ありません。
-- リザーブドインスタンス**では、1年または3年の契約期間でインスタンスを独占的に使用できます。長期のコミットメントにより、1時間単位で大幅な割引が適用されます。
-- スポット・インスタンス**は、アマゾンの余剰キャパシティを活用し、興味深い方法で動作します。スポット・インスタンスを利用するには、金銭的に入札する必要があります。スポット・インスタンスはアマゾンのキャパシティが余っている時にのみ利用できるため、このオプションはアプリの開始時間と終了時間がフレキシブルな場合にのみ意味がある。価格変更（例えば、誰かがアクセスに対してより高い価格を入札した）によってインスタンスが停止し、その結果ワークロードが完了しなかった場合でも、課金されることはありません。ただし、インスタンスを自分で終了させた場合は、インスタンスが稼働した時間に対して課金されます。スポット・インスタンスは通常、バッチ処理ジョブで使用されます。
+- **オンデマンドインスタンス**: 時間または秒単位の固定料金に基づいています。その名の通り、必要なときにオンデマンドインスタンスを開始し、不要になったら停止することができます。長期的なコミットメントは必要ありません。
+- **Savings Plans**: 1 年または 3 年の期間で一定の 1 時間あたりの利用額（$/時間）をコミットすることで、最大 72% の割引を受けられる柔軟な料金モデルです。**Compute Savings Plans**（EC2・Fargate・Lambda を横断してインスタンスファミリー・リージョン・OS 変更も柔軟に対応）と **EC2 Instance Savings Plans**（特定リージョン・特定インスタンスファミリーに限定する代わりに高割引率）があります。
+- **リザーブドインスタンス (RI)**: 1 年または 3 年の契約期間でインスタンスを予約することで、1 時間単位で大幅な割引が適用されます。
+- **スポットインスタンス**: アマゾンの余剰キャパシティを活用し、オンデマンド比で最大 90% 割引で利用できます。中断（2 分前通知）を許容できるステートレス・バッチ処理・フォールトトレラントなワークロードに適しています。
+- **Dedicated Hosts（専有ホスト） / Dedicated Instances（専有インスタンス）**: 物理サーバーを専有できるオプション。特に **Dedicated Hosts** はソケット数・物理コア数を可視化できるため、BYOL（既存サーバーバインドライセンスの持ち込み）や厳格なコンプライアンス要件に適しています。
+- **On-Demand Capacity Reservations**: 特定の AZ で EC2 キャパシティを確実に予約します（割引自体は付かないが、Savings Plans やリージョナル RI と組み合わせ可能）。
 
 ### 標準リザーブドインスタンスとコンバーチブルリザーブドインスタンスとスケジュールリザーブドインスタンス：
-- 標準リザーブドインスタンス**は、オンデマンドインスタンスの75%割引となる柔軟性のない予約です。標準リザーブドインスタンスはリージョン間で移動できません。リザーブドインスタンスは、特定のアベイラビリティゾーンまたはリージョン全体に適用するかどうかを選択できますが、リージョンを変更することはできません。
-- コンバーチブル・リザーブド・インスタンス**は、オンデマンド・インスタンスの54%割引で提供されるインスタンスです。例えば、数カ月後にVMを汎用型からメモリ最適型に変更する必要があるかもしれないが、まだ確信が持てないとします。そのため、将来的にVMのタイプを変更したり、VMの容量をアップグレードする必要があると考えられる場合は、コンバーチブル・リザーブド・インスタンスを選択してください。ただし、このオプションではインスタンス・タイプのダウングレードはできません。
-- スケジュール予約インスタンス**は、設定したタイムラインに従って予約されます。たとえば、学校の授業時間中だけ利用可能である必要がある教育ソフトウェアを実行する場合、スケジュール予約インスタンスを使用することができます。このオプションを使用すると、必要な容量と定期的なスケジュールをより適切に一致させることができるため、コストを節約できます。
+- **標準リザーブドインスタンス**: オンデマンドインスタンスの最大 72% 割引となる予約です。リージョン間で移動はできませんが、RI マーケットプレイスでの売却が可能です。
+- **コンバーチブル・リザーブド・インスタンス**: オンデマンドインスタンスの最大 66% 割引で提供され、契約期間中に同等以上の価値の別インスタンスファミリー・OS・テナンシーへ変更できます。
+- **スケジュールリザーブドインスタンス**（※新規購入終了、現在は Savings Plans や Capacity Reservations 等を利用）: 設定した定期スケジュールに従って予約する仕組みでした。
 
 
 ### EC2インスタンスのライフサイクル：
@@ -565,12 +598,12 @@ Amazon EBSボリュームは、1つのEC2インスタンスにアタッチでき
 ### EBS の詳細:
 - EBS ボリュームは EC2 インスタンスの稼働ライフサイクルとは独立して永続化されます。
 - 各 EBS ボリュームは、コンポーネント障害とディザスタリカバリの両方から保護するため、同じアベイラビリティゾーン内で自動的にレプリケートされます（Standard S3 と同様）。
-- EBS ストレージには 5 つのタイプがあります：
-  - 汎用 SSD (General Purpose SSD)
-  - プロビジョンド IOPS SSD (Provisioned IOPS SSD、高速処理向け)
-  - スループット最適化 HDD (Throughput Optimized Hard Disk Drive、磁気ディスク、大容量データ向け)
-  - Cold HDD (Cold Hard Disk Drive、磁気ディスク、アクセス頻度の低いワークロード向け)
-  - マグネティック (Magnetic)
+- EBS ストレージには主に以下のタイプがあります：
+  - **汎用 SSD（gp3 / gp2）**: `gp3` は容量とは独立して IOPS とスループットをプロビジョニングでき、`gp2` より低コストで推奨されます。
+  - **プロビジョンド IOPS SSD（io2 Block Express / io2 / io1）**: 極めて高い IOPS と低レイテンシー（最大 256,000 IOPS、99.999% の耐久性）が必要なミッションクリティカルな DB 向け。**EBS Multi-Attach** により、同一 AZ 内の複数 EC2 インスタンスへ同時にアタッチ可能（`io1`/`io2` 限定）。
+  - **スループット最適化 HDD（st1）**: ビッグデータやログ処理など大容量シーケンシャルワークロード向け（ルートボリューム不可）。
+  - **Cold HDD（sc1）**: アクセス頻度の低い大容量データ向けで最も低コストな HDD（ルートボリューム不可）。
+  - **マグネティック（standard）**: 旧世代ボリューム。
 - EBS ボリュームは 99.999% の SLA を提供します。
 - EC2 インスタンスがある場所と同じアベイラビリティゾーンにボリュームが作成されます。
 - 1 つの EBS ボリュームは一度に 1 つの EC2 インスタンスにしかアタッチできません。
@@ -739,9 +772,10 @@ Amazon CloudWatchはモニタリングと監視のサービスです。アプリ
 - ロググループを作成し、CloudWatch Logsの論理ユニットを結合することができる。
 - カスタム・ログ・ファイルをストリーミングして、さらなる洞察を得ることができます。
 
-### CloudWatch Events:
-- Amazon CloudWatch Events は、AWS リソースの変更を記述するシステムイベントのほぼリアルタイムのストリームを配信します。
-- たとえば、アラームを使って問題が発生したことを通知しつつ、イベントを使って Lambda をトリガーするといった使い方ができます。
+### CloudWatch Events（現名称: Amazon EventBridge）:
+- **Amazon EventBridge** は旧 **Amazon CloudWatch Events** の後継・名称変更されたサーバーレスイベントバスサービスで、AWS リソースの状態変化やカスタムアプリ、サードパーティ SaaS からのイベントをほぼリアルタイムに配信・ルーティングします。
+- たとえば、アラームを使って問題が発生したことを通知しつつ、EventBridge ルールを使って Lambda、Step Functions、SQS、SNS、ECS タスクなどをトリガーするといった使い方ができます。
+- スケジュール実行（EventBridge Scheduler）、スキーマレジストリ、イベントのアーカイブおよびリプレイ機能も提供します。
 
 ### CloudWatch Alarms:
 - CloudWatch アラームは、定義したルールに基づいて通知を送信したり、監視対象のリソースを自動的に変更したりします。
@@ -823,6 +857,17 @@ Amazon FSx for Lustreは、ハイパフォーマンス・コンピューティ�
 - Lustre ファイルシステムは通常コンピュートクラスター上で実行されるハイパフォーマンスコンピューティング（HPC）ワークロード向けに設計されているため、このユースケースに該当しない通常の Linux ファイルシステムには EFS を選択してください。
 - FSx for Lustre は、S3 上のデータを直接保存・取得する機能を備えています。
 
+## Amazon FSx for NetApp ONTAP / OpenZFS
+
+### Amazon FSx for NetApp ONTAP:
+- NetApp の ONTAP ファイルシステム上に構築されたフルマネージド共有ストレージです。
+- **NFS、SMB、iSCSI** のマルチプロトコルに対応し、Linux・Windows・macOS の混在環境やオンプレミスの NetApp ONTAP からの移行に最適です。
+- スナップショット、瞬時のクローン作成、重複排除・圧縮、自動ストレージ階層化（容量プールへの自動ティアリング）をサポートします。
+
+### Amazon FSx for OpenZFS:
+- オープンソースの OpenZFS ファイルシステム上に構築されたフルマネージドストレージで、**NFS（v3/v4/v4.1/v4.2）** に対応します。
+- サブミリ秒の低レイテンシーと最大 100 万 IOPS を提供し、オンプレミスの ZFS や Linux ベースのファイルサーバーをそのまま AWS へ移行するユースケースに適しています。
+
 ## Relational Database Service (RDS)
 
 ### RDS の概要:
@@ -895,6 +940,11 @@ RDSは、AWSにおけるリレーショナルデータベースのセットア�
 - デフォルトでは、Enhanced Monitoringのメトリクスは30日間CloudWatch Logsに保存されます。メトリクスがCloudWatch Logsに保存される期間を変更するには、CloudWatchコンソールでRDS OS MetricsロググループのRetentionを変更します。
 - CloudWatchとEnhanced Monitoring Metricsには重要な違いがあることに注意してください。CloudWatchはDBインスタンスのハイパーバイザーからCPU使用率のメトリクスを収集し、Enhanced Monitoringはインスタンス上のエージェントからメトリクスを収集します。その結果、ハイパーバイザー層がメトリクスの一部としてピックアップされ解釈される可能性のある少量の作業を実行するため、測定値の間に違いが見つかるかもしれません。
 
+### Amazon RDS Proxy:
+- フルマネージドで高可用性なデータベースプロキシであり、アプリケーションがデータベースへのコネクションをプーリング・共有できるようにします。
+- AWS Lambda のように短時間で大量の接続を開くサーバーレスアプリケーションからの接続急増を吸収し、RDS / Aurora のメモリ・CPU 負荷を軽減します。
+- フェイルオーバー時間を最大 66% 短縮し、IAM 認証の強制や Secrets Manager との統合による認証情報管理もサポートします。
+
 ## Aurora
 
 ### Aurora の概要:
@@ -915,12 +965,12 @@ AuroraはAWSのフラッグシップDBであり、従来のエンタープライ
 - Aurora インスタンスでは自動バックアップが常に有効になっており、バックアップが DB パフォーマンスに影響を与えることはありません。同様にパフォーマンスに影響を与えないスナップショットも取得できます。スナップショットは AWS アカウント間で共有できます。
 - RDS DB を Aurora に移行する一般的な手法は、RDS MariaDB/MySQL DB のリードレプリカを Aurora DB として作成することです。その後、Aurora DB を本番インスタンスに昇格させ、古い MariaDB/MySQL DB を削除します。
 - Aurora は 10GB から始まり、ストレージオートスケーリングによって 10GB 単位で最大 128 TB まで拡張されます。Aurora のコンピューティング能力は最大 32 vCPU、244GB メモリまでスケールします。
+- **Aurora Global Database**: 単一の Aurora データベースを複数の AWS リージョンにまたがって展開し、通常 **1 秒未満**のレイテンシーでストレージレベルのレプリケーションを実現します。リージョン障害時の高速な DR（RPO 数秒 / RTO 1 分未満）や、世界中のユーザーへの低レイテンシーなローカル読み取りに最適です。
 
-### Aurora Serverless:
-- Aurora Serverless は、Aurora の MySQL / PostgreSQL 互換エディション向けのシンプルでオンデマンドなオートスケーリング構成です。Aurora Serverless では、アプリケーションの使用状況に基づいてインスタンスが自動的にスケールアップ/ダウンし、起動・停止します。このサービスのユースケースは、頻度が低い、断続的、または予測不可能なワークロードです。
-- 呼び出し（使用した分）に対してのみ課金されるため、コストを抑えることも可能です。
-- Aurora Serverless では、データベースエンドポイントを作成し、必要に応じて希望するデータベースキャパシティ範囲を指定してアプリケーションを接続するだけです。
-- データベースインスタンスやキャパシティ管理の複雑さを排除します。データベースはアプリケーションのニーズに合わせて自動的に起動、シャットダウン、スケーリングします。クライアント接続を中断することなく、必要に応じてコンピューティングとメモリのキャパシティをシームレスにスケーリングします。
+### Aurora Serverless（v2）:
+- Aurora Serverless（現在は **v2** が主流）は、Aurora の MySQL / PostgreSQL 互換エディション向けのオンデマンドなオートスケーリング構成です。アプリケーションの負荷に応じて、きめ細かい増分（ACU 単位）で瞬時にスケールアップ/ダウンします。
+- 頻度が低い、断続的、予測不可能なワークロードや、急激なスパイクが発生する本番ワークロードにも適しています。
+- データベースインスタンスやキャパシティ管理の複雑さを排除し、クライアント接続を中断することなくコンピューティングとメモリのキャパシティをシームレスにスケーリングします。マルチ AZ やリードレプリカ、Global Database にも対応しています。
 
 ### Aurora Cluster Endpoints:
 - クラスタエンドポイントを使用すると、各接続をユースケースに基づいて適切なインスタンスまたはインスタンスグループにマッピングします。
@@ -1096,14 +1146,16 @@ Elastic Load Balancingは、Amazon EC2インスタンス、Dockerコンテナ、
 - ELB には事前定義された IPv4 アドレスがないため、代わりに DNS で名前解決する必要があります。デフォルトではロードバランサーに独自の IP は割り当てられませんが、Network Load Balancer（NLB）は高パフォーマンス用途であるため静的 IP を作成できます。
 - ELB の背後にあるインスタンスは `InService` または `OutOfService` として報告されます。ELB の背後にある EC2 インスタンスがヘルスチェックに失敗すると、ELB はそのインスタンスへのトラフィック送信を停止します。
 - ロードバランサーのデュアルスタック構成とは、IPv4 と IPv6 の両方で負荷分散を行うことを意味します。
-- AWS には 3 種類の LB があります：
+- AWS には 4 種類の LB があります：
   - Application Load Balancer (ALB)
   - Network Load Balancer (NLB)
-  - Classic Load Balancer (CLB)
+  - Gateway Load Balancer (GWLB)
+  - Classic Load Balancer (CLB)（※前世代・新規作成非推奨）
 - **Application LB** は HTTP(S) トラフィックに最適で、OSI 参照モデルのレイヤー 7 で負荷分散を行います。アプリケーションを認識できるほどインテリジェントであり、パスベースルーティング、ホストベースルーティング、コンテナ化アプリケーションのサポートも備えています。たとえば、Web ブラウザの言語をフランス語に変更した場合、ALB はブラウザから受け取る言語情報を含むメタデータを認識し、ブラウジング体験を最適化するために LB 背後のフランス語サーバーへルーティングします。また、特定のケースに合わせて自分で設定したルールに基づき、特定のサーバーへトラフィックを移動する高度なリクエストルーティングも作成できます。
-- **Network LB** はパフォーマンスが求められる TCP トラフィックに最適で、レイヤー 4 で負荷分散を行います。極めて低いレイテンシーを維持しながら、毎秒数百万のリクエストを処理できます。
-- **Classic LB** はレガシーな ELB 製品であり、HTTP(S) または TCP のいずれかで負荷分散を行いますが、両方を同時には行いません。最も古い LB ですが、スティッキーセッションや X-Forwarded-For ヘッダーなどの機能は引き続きサポートしています。
-- 柔軟なアプリケーション管理と TLS 終端が必要な場合は Application Load Balancer を使用します。極限のパフォーマンスと静的 IP が必要な場合は Network Load Balancer を使用します。アプリケーションが EC2 Classic ネットワーク内に構築されている場合は Classic Load Balancer を使用します。
+- **Network LB** はパフォーマンスが求められる TCP/UDP/TLS トラフィックに最適で、レイヤー 4 で負荷分散を行います。極めて低いレイテンシーを維持しながら、毎秒数百万のリクエストを処理できます。静的 IP（Elastic IP）の割り当ても可能です。
+- **Gateway LB (GWLB)** は OSI 参照モデルのレイヤー 3（ネットワーク層）で動作し、サードパーティの仮想ネットワークアプライアンス（ファイアウォール、侵入検知・防御システム IDS/IPS、ディープパケットインスペクションなど）のデプロイ・スケーリング・管理を容易にします。GENEVE プロトコル（ポート 6081）を使用し、すべての IP パケットを透過的にアプライアンス群へ転送します。
+- **Classic LB** は前世代（レガシー）の ELB 製品であり、現在は新規構築ではなく ALB / NLB / GWLB の利用が推奨されています。
+- 柔軟なアプリケーション管理と TLS 終端が必要な場合は Application Load Balancer を、極限のパフォーマンスと静的 IP が必要な場合は Network Load Balancer を、サードパーティのネットワークアプライアンス群へ透過的にトラフィックを通したい場合は Gateway Load Balancer を使用します。
 - ELB の背後にある Web サイトを表示する際のリクエストのライフサイクル：
   1. ブラウザが DNS からロードバランサーの IP アドレスを要求します。
   2. DNS が IP を返します。
@@ -1161,8 +1213,7 @@ AWS Auto Scalingは、異なるリソースのグループが需要の変化に�
 - 実行中のインスタンスを維持する際、Auto Scaling は定期的にヘルスチェックを実行してすべてが健全であることを確認します。異常なインスタンスを検出すると、そのインスタンスを終了し、新しいインスタンスをオンラインにします。
 - Auto Scaling で高可用性（HA）を設計する際は、可能な限り複数の AZ と複数のリージョンを使用してください。
 - Auto Scaling では、Auto Scaling グループ内の 1 つ以上の Auto Scaling プロセスを一時停止（suspend）および再開（resume）できます。これは、変更を加える際に Auto Scaling プロセスをトリガーせずにアプリケーションの問題を調査したい場合に非常に便利です。
-- 起動設定（Launch Configuration）は複数の Auto Scaling グループで指定できますが、1 つの Auto Scaling グループに対して一度に指定できる起動設定は 1 つだけです。
-- 作成した起動設定は後から変更できません。Auto Scaling グループの起動設定を変更したい場合は、新しい起動設定を作成し、その新しい起動設定を継承するように Auto Scaling グループを更新する必要があります。
+- **起動テンプレート（Launch Templates）**（※旧機能の**起動設定 / Launch Configurations** の後継・推奨方式）を使用してインスタンスの起動パラメータを定義します。起動テンプレートはバージョン管理、複数のインスタンスタイプや購入オプション（オンデマンド＋スポットの混在）をサポートしており、AWS では新規作成時に起動設定ではなく起動テンプレートの使用を推奨しています。
 
 ### Auto Scaling Default Termination Policy:
 - Auto Scaling グループのデフォルトの終了ポリシーは、停止したインスタンスを自動的に終了することです。したがって、別の設定をしていない限り、インスタンスを停止すると意図にかかわらず終了され、代わりに新しいインスタンスが起動されます。
@@ -1362,6 +1413,15 @@ VPCを使用すると、AWSクラウドの論理的に隔離されたセクシ�
 - リージョンをまたいでピアリングすることはできますが、1 つのサブネットを複数のアベイラビリティゾーンにまたがらせることはできません。ただし、同じアベイラビリティゾーン内に複数のサブネットを持つことはできます。
 - **要約**: VPC ピアリングは非公開トンネルを通じて *VPC と別の VPC* を接続します。
 
+### AWS Transit Gateway:
+- **AWS Transit Gateway** は、数千の VPC とオンプレミスネットワーク（Site-to-Site VPN や Direct Connect）を単一の中央ハブ経由で相互接続できるリージョナルなネットワークトランジットハブです。
+- VPC ピアリングでは推移的ルーティングがサポートされずフルメッシュ接続（$N(N-1)/2$ 本）が必要になりますが、Transit Gateway を使うことで**ハブ＆スポーク型トポロジ**を実現し、ネットワーク管理を大幅に簡素化できます。
+- 複数アカウント間での共有（AWS RAM 連携）、リージョン間ピアリング（Inter-Region Peering）、Direct Connect Gateway との統合、IP マルチキャストをサポートします。
+
+### AWS Client VPN:
+- **AWS Client VPN** は、リモートワーカーなどのエンドユーザーが OpenVPN ベースのクライアントを使用して、AWS リソースやオンプレミスネットワークに安全にアクセスできるフルマネージドなクライアントベース VPN サービスです。
+- 拠点間接続を行う **AWS Site-to-Site VPN** とは異なり、個々の端末からのセキュアなリモートアクセスに適しています。
+
 ### VPC Flow Logs:
 - VPC フローログは、VPC に出入りするすべてのトラフィックの IP 情報をキャプチャする機能です。フローログデータは S3 バケットまたは CloudWatch に送信され、そこでデータの表示、取得、操作ができます。
 - トラフィックの移動のさまざまな段階でトラフィックフローをキャプチャできます：
@@ -1460,23 +1520,24 @@ Amazon Kinesisを使用すると、リアルタイムのストリーミングデ
 - Amazon Kinesis を使用すると、AWS に入ってくる大量のデータを簡単にロードして分析できます。
 - Kinesis は、AWS に絶えずデータを送信するデバイスからのリアルタイムデータストリーム（継続的に生成されるデータ）を処理し、そのデータを収集・分析するために使用されます。
 - データのスループットに合わせて自動的にスケーリングし、継続的な管理を必要としないフルマネージドサービスです。また、ロード前にデータをバッチ処理、圧縮、暗号化できるため、送信先で使用されるストレージ量を最小限に抑え、セキュリティを向上させます。
-- Kinesis には 3 つの異なるタイプがあります：
-  - Kinesis Streams
-    - Kinesis Streams は、データプロデューサーが Kinesis Streams にデータをストリーミングし、そのデータを 1 日から最大 7 日間保持できる仕組みです。Kinesis Streams 内に入ると、データはシャード（shard）内に格納されます。
-    - Kinesis Streams は、Web サイトのクリックストリーム、金融取引、ソーシャルメディアフィード、IT ログ、位置追跡イベントなど、数十万のソースから 1 時間あたり数テラバイトのデータを継続的にキャプチャして保存できます。例：Amazon のような大規模オンラインストアからの購入リクエスト、株価、Netflix のコンテンツ、Twitch のコンテンツ、オンラインゲームデータ、Uber の位置情報とルート案内など。
+- Kinesis 関連サービスには主に以下のタイプがあります：
+  - **Amazon Kinesis Data Streams**
+    - データプロデューサーが Kinesis Data Streams にデータをストリーミングし、データを 1 日から最大 365 日間（デフォルト 24 時間）保持できます。データはシャード（shard）内に格納され、オンデマンドモードまたはプロビジョンドモードでスケーリングできます。
+    - Web サイトのクリックストリーム、金融取引、ソーシャルメディアフィード、IT ログ、位置追跡イベントなど、数十万のソースからリアルタイムデータを継続的にキャプチャして保存できます。
       
-  - Kinesis Firehose
-    - Amazon Kinesis Firehose は、ストリーミングデータをデータストアや分析ツールにロードする最も簡単な方法です。データが Kinesis Firehose にストリーミングされる際、データを保持するための永続ストレージはありません。データは入ってきた時点で分析する必要があるため、Kinesis Firehose 内で Lambda 関数を使用することがオプションで可能です。処理が完了すると、データは別の場所に送信されます。
-    - Kinesis Firehose は、ストリーミングデータをキャプチャ、変換し、Amazon S3、Amazon Redshift、Amazon Elasticsearch Service、Splunk にロードできるため、すでに使用している既存のビジネスインテリジェンス（BI）ツールやダッシュボードでニアリアルタイムの分析が可能になります。
+  - **Amazon Data Firehose（旧名称: Amazon Kinesis Data Firehose）**
+    - ストリーミングデータをデータストアや分析ツールにニアリアルタイムでロードする最も簡単なフルマネージドサービスです。永続ストレージは持たず、Lambda による変換を挟みながら **Amazon S3、Amazon Redshift、Amazon OpenSearch Service（旧 Elasticsearch Service）、Splunk、Snowflake** 等へ配信できます。
       
-  - Kinesis Analytics
-    - Kinesis Analytics は Kinesis Streams と Kinesis Firehose の両方で動作し、データをオンザフライで分析できます。Kinesis Analytics 内のデータも処理が完了すると別の場所に送信されます。Kinesis サービス自体の内部でデータを分析します。
+  - **Amazon Managed Service for Apache Flink（旧名称: Amazon Kinesis Data Analytics）**
+    - Kinesis Data Streams や Amazon MSK などのストリーミングデータを Apache Flink / SQL を使ってリアルタイムに処理・分析するフルマネージドサービスです。
+
+  - **Amazon Kinesis Video Streams**
+    - 接続されたデバイスから AWS へ動画・音声ストリームを安全に取り込み、機械学習（Rekognition 等）や再生・保存に活用できるサービスです。
 
 - パーティションキーは Kinesis でデータをシャードごとに整理するために使用されます。これにより、特定のデバイスからの入力にキーを割り当て、送信先を特定のシャードに限定できます。
 - パーティションキーは、シャード内の順序を維持したい場合に便利です。
-- コンシューマー（Kinesis Streams から読み取る EC2 インスタンス）はシャードの内部に入ってそこにあるデータを分析できます。データの分析やパースが完了すると、コンシューマーは DB や S3 などのさまざまな保存場所にデータを渡すことができます。
+- コンシューマー（EC2 インスタンス、Lambda、Kinesis Client Library など）はシャード内のデータを読み取って処理し、DB や S3 などの保存場所に渡します。
 - Kinesis ストリームの総容量は、それを構成するシャード内のデータの合計です。
-- シャードテーブルに割り当てられた書き込みキャパシティはいつでも増やすことができます。
 
 ## Lambda
 
@@ -1486,12 +1547,11 @@ AWS Lambdaを使えば、サーバーのプロビジョニングや管理をす�
 ### Lambda の詳細:
 - Lambda は、コードを関数としてアップロードすると、その関数が正常に実行されるように AWS が背後の必要なリソースをプロビジョニングするコンピューティングサービスです。
 - AWS Lambda は究極の抽象化レイヤーです。コードのことだけを考えればよく、それ以外はすべて AWS が行います。
-- Lambda は Go、Python、C#、PowerShell、Node.js、Java をサポートしています。
+- Lambda は Python、Node.js、Java、C#（.NET）、Go、Ruby、PowerShell、およびカスタムランタイム / コンテナイメージ（最大 10GB）をサポートしています。
 - 各 Lambda 関数は 1 つのリクエストにマッピングされます。Lambda は自動的に水平スケーリングします。
-- Lambda はリクエスト数に基づいて課金され、最初の 100 万リクエストは無料です。それ以降は 100 万リクエストごとに $0.20 です。
-- Lambda はコードの実行時間（100ms 単位に切り上げ）と、コードに割り当てるメモリ量にも基づいて課金されます。
-- Lambda はグローバルに動作します。
-- Lambda 関数は他の Lambda 関数をトリガーできます。
+- Lambda はリクエスト数に基づいて課金され、最初の 100 万リクエスト/月は無料です。それ以降は 100 万リクエストごとに $0.20 です。
+- Lambda はコードの実行時間（**1ms 単位** ※旧 100ms 単位から変更）と割り当てメモリ量（128MB〜10GB、CPU もメモリに比例して増加）に基づいて課金されます。最大実行時間は **15 分**、一時ストレージ（`/tmp`）は最大 **10GB** です。
+- Lambda 関数は他の Lambda 関数をトリガーでき、**Lambda Function URLs** を使えば API Gateway なしで専用の HTTPS エンドポイントを直接公開することもできます。
 - AWS エコシステム内の変更に基づいて実行されるイベント駆動型サービスとして Lambda を使用できます。
 - AWS SDK または API Gateway 経由の API コールを通じた HTTP イベントに応答するハンドラーとしても Lambda を使用できます。
 
@@ -1606,6 +1666,148 @@ AWS Organizationsは、複数のAWSアカウントを1つの組織に統合し�
 - AWS Organizations では、サービスコントロールポリシー（SCP）を使用して、組織単位（OU）全体に対して広く、あるいは個別のアカウントに対して具体的にサービスを有効化または無効化できます。
 - AWS Organizations で SCP を使用してアクセス制御を確立し、すべての IAM プリンシパル（ユーザーおよびロール）がそれに従うようにします。SCP では *Conditions*、*Resources*、*NotAction* を指定して、組織または組織単位内のアカウント全体でアクセスを拒否できます。たとえば、SCP を使用して特定の AWS リージョンへのアクセスを制限したり、中央管理者が使用する IAM ロールなどの共通リソースの削除を防止したりできます。
 
+## Security, Identity, and Governance Services
+
+### AWS IAM Identity Center（旧名称: AWS Single Sign-On / AWS SSO）:
+- AWS Organizations 配下の複数 AWS アカウントおよびビジネスアプリケーション（Salesforce、Microsoft 365 等）へのシングルサインオン（SSO）アクセスを一元管理するサービスです。
+- 組み込みのアイデンティティストアのほか、Active Directory や外部 IdP（Okta、Microsoft Entra ID 等）と連携し、アクセス許可セット（Permission Sets）を用いて最小権限のアクセスを付与できます。
+
+### AWS Control Tower:
+- ベストプラクティスに基づいたセキュアなマルチアカウント環境（ランディングゾーン）を迅速にセットアップ・管理するサービスです。
+- AWS Organizations・SCP・AWS Config を裏側で統合し、**予防的ガードレール（SCP）** と **検出的ガードレール（AWS Config ルール）** による継続的なガバナンスを提供します。
+
+### AWS Shield（Standard / Advanced）:
+- AWS 上で稼働するアプリケーションを DDoS 攻撃から保護するマネージドサービスです。
+- **Shield Standard**: すべての AWS ユーザーに無料で自動有効化され、一般的なネットワーク層（L3）/ トランスポート層（L4）の SYN Flood や UDP リフレクション攻撃を防御します。
+- **Shield Advanced**: 有料プラン。EC2、ELB、CloudFront、Global Accelerator、Route 53 に対して高度な DDoS 防御、24時間365日の AWS Shield Response Team（SRT）サポート、DDoS 攻撃によるスケーリング費用のコスト保護を提供します（AWS WAF の利用料も含まれます）。
+
+### Amazon GuardDuty:
+- 機械学習と異常検出を用いて AWS アカウント・ワークロード・S3 データを継続的に監視し、不正アクセスや暗号通貨マイニング、侵害されたインスタンスなどの脅威を検知するマネージド脅威検出サービスです。
+- CloudTrail イベントログ、VPC フローログ、DNS ログ、EKS 監査ログ、S3 データイベント等をエージェントレスで分析します。
+
+### Amazon Inspector:
+- EC2 インスタンス、Amazon ECR のコンテナイメージ、AWS Lambda 関数のソフトウェア脆弱性（CVE）や意図しないネットワーク到達可能性を継続的に自動スキャンするサービスです。
+
+### AWS Security Hub:
+- GuardDuty、Inspector、Macie、Firewall Manager、IAM Access Analyzer、サードパーティ製品からのセキュリティ検出結果（Findings）を一元集約・優先度付けするセキュリティ体制管理（CSPM）サービスです。
+- CIS AWS Foundations Benchmark や PCI DSS などのセキュリティ標準に対する自動コンプライアンスチェックも実行します。
+
+### Amazon Detective:
+- GuardDuty や Security Hub で検出されたセキュリティインシデントの根本原因を迅速に調査・可視化（グラフ分析）するためのサービスです。
+
+### AWS Certificate Manager (ACM):
+- AWS サービス（ALB、CloudFront、API Gateway 等）で使用するパブリックおよびプライベート SSL/TLS 証明書を簡単にプロビジョニング・管理・自動更新できるサービスです。パブリック証明書の発行・更新は無料です（EC2 インスタンスに直接インストールすることはできません）。
+
+### AWS CloudHSM:
+- AWS クラウド内に顧客専用の物理ハードウェアセキュリティモジュール（HSM）を提供するサービスです。
+- AWS KMS がマルチテナントのマネージド鍵管理であるのに対し、CloudHSM はシングルテナントで FIPS 140-2 Level 3 準拠の厳格なコンプライアンス要件や、AWS 側が鍵にアクセスできない完全な顧客管理が求められる場合に使用します。
+
+### AWS Network Firewall / AWS Firewall Manager:
+- **AWS Network Firewall**: VPC 境界で動作するマネージドなステートフルネットワークファイアウォールおよび侵入検知・防御（IDS/IPS）サービスです。IP・ポート・プロトコルだけでなくドメイン名やディープパケットインスペクション（Suricata 互換ルール）によるフィルタリングが可能です。
+- **AWS Firewall Manager**: AWS Organizations 全体の複数アカウントにわたって、AWS WAF、AWS Shield Advanced、VPC セキュリティグループ、AWS Network Firewall、Route 53 Resolver DNS Firewall のルールを一元的に設定・強制管理するサービスです。
+
+### AWS Artifact:
+- AWS のセキュリティおよびコンプライアンスレポート（ISO、SOC、PCI 等）やオンライン契約（BAA 等）をオンデマンドでダウンロードできるセルフサービスポータルです。
+
+## Data Analytics and Purpose-Built Databases
+
+### AWS Glue:
+- データの検出・準備・変換・結合を自動化するフルマネージドのサーバーレス ETL（Extract, Transform, Load）サービスです。
+- **Glue クローラー**が S3 や RDS などのデータソースをスキャンしてスキーマを自動推論し、**AWS Glue Data Catalog** にメタデータを登録します。Athena、Redshift Spectrum、EMR などから共通カタログとして参照でき、CSV から Parquet への形式変換などにもよく使われます。
+
+### AWS Lake Formation:
+- Amazon S3 上にセキュアなデータレイクを数日で構築・管理できるサービスです。
+- AWS Glue を基盤とし、データベース・テーブル・列・行・セル単位でのきめ細かいアクセス制御を、Athena・Redshift・EMR・Quick などの複数分析サービスへ一元適用できます。
+
+### Amazon EMR (Elastic MapReduce):
+- Apache Spark、Apache Hadoop、Apache Hive、Presto、Trino などのオープンソースビッグデータフレームワークを実行し、ペタバイト規模のデータ処理・分析・機械学習を行うマネージドクラスタープラットフォームです。EC2 スポットインスタンスや EMR Serverless を活用してコスト最適化できます。
+
+### Amazon OpenSearch Service（旧名称: Amazon Elasticsearch Service）:
+- OpenSearch および従来の Elasticsearch クラスターのデプロイ・運用・スケーリングを容易にするマネージドサービスです。全文検索、リアルタイムのアプリケーション監視、ログ分析（OpenSearch Dashboards による可視化）に広く使われます。
+
+### Amazon Quick（旧名称: Amazon QuickSight）:
+- サーバーレスで自動スケーリングするクラウドネイティブなビジネスインテリジェンス（BI）およびデータ可視化サービスです。S3、Athena、Redshift、RDS 等に接続してインタラクティブなダッシュボードを作成でき、SPICE（超高速インメモリ計算エンジン）による高速描画とセッション単位の課金モデルを備えています。
+
+### Amazon Managed Streaming for Apache Kafka (Amazon MSK):
+- オープンソースの Apache Kafka クラスターをフルマネージドで運用できるストリーミングデータサービスです。オンプレミスの既存 Kafka ワークロードをコード変更なしで移行する場合や、Kinesis Data Streams の代替として Kafka エコシステムをそのまま活用したい場合に使用します。
+
+### 専用データベース（Purpose-Built Databases）:
+- **Amazon DocumentDB（MongoDB 互換）**: スケーラブルで高可用性なフルマネージド JSON ドキュメントデータベースです。Aurora に似たストレージアーキテクチャを採用し、既存の MongoDB ワークロードの移行に適しています。
+- **Amazon Neptune**: 高度な関係性を持つデータ（ソーシャルネットワーク、不正検知、ナレッジグラフ、レコメンデーションエンジン）向けに最適化されたフルマネージドのグラフデータベースです。
+- **Amazon Keyspaces（Apache Cassandra 向け）**: Apache Cassandra 互換のサーバーレス・フルマネージドワイドカラムデータベースです。サーバー管理不要で Cassandra アプリケーションをそのまま移行できます。
+
+## Migration, Transfer, and Backup
+
+### AWS DataSync:
+- オンプレミスのストレージ（NFS、SMB、HDFS、オブジェクトストレージ）と AWS ストレージサービス（S3、EFS、FSx）間、または AWS ストレージ同士の間で、大量のデータを高速・安全にオンライン転送・同期するマネージドサービスです。
+- 専用プロトコルによる高速化、スケジュール実行、帯域幅スロットリング、転送中暗号化・整合性検証を自動で行います。
+
+### AWS Transfer Family:
+- **SFTP、FTPS、FTP、AS2** プロトコルを使用して、Amazon S3 や Amazon EFS へ直接ファイルを送受信できるフルマネージドサービスです。既存のファイル転送ワークフローやクライアントを変更せずに AWS へ移行できます。
+
+### AWS Database Migration Service (AWS DMS):
+- オンプレミスや EC2 上のデータベースを AWS へ、最小限のダウンタイムで安全に移行するサービスです。
+- 同じデータベースエンジン間の**同種移行**（例：Oracle → Oracle）だけでなく、異なるエンジン間の**異種移行**（例：Oracle → Aurora PostgreSQL）にも対応します（異種移行のスキーマ変換には **AWS Schema Conversion Tool / SCT** を併用します）。継続的データレプリケーション（CDC）により移行中もソース DB を稼働させたまま切り替え可能です。
+
+### AWS Application Migration Service (AWS MGN):
+- 物理サーバー・仮想サーバー（VMware、Hyper-V 等）・他社クラウドから AWS へリフト＆シフト（リホスト）移行するための推奨サービスです（※旧 **CloudEndure Migration** および **AWS Server Migration Service (SMS)** の後継）。ブロックレベルの継続レプリケーションによりカットオーバー時のダウンタイムを最小限に抑えます。
+- 移行前のオンプレミスサーバー構成や依存関係の調査には **AWS Application Discovery Service** を使用します。
+
+### AWS Backup:
+- EC2、EBS、RDS、Aurora、DynamoDB、EFS、FSx、S3、Storage Gateway など複数の AWS サービスにまたがるバックアップを一元的に自動化・管理するフルマネージドサービスです。
+- バックアッププランによるスケジュール・保持期間管理、クロスリージョン / クロスアカウントコピー、**AWS Backup Vault Lock**（WORM によるバックアップ削除・改ざん防止）、AWS Organizations によるマルチアカウント一括管理をサポートします。
+
+## Cost Management and Operations
+
+### AWS Cost Management（コスト管理ツール群）:
+- **Savings Plans**: 1 年または 3 年の一定額コミットメントにより、EC2・Fargate・Lambda（Compute Savings Plans）や EC2（EC2 Instance Savings Plans）で最大 72% の割引を受けられます。
+- **AWS Cost Explorer**: 過去の AWS コストと使用状況をグラフで可視化・分析し、今後最大 12 か月のコスト予測や RI / Savings Plans の購入推奨を確認できるツールです。
+- **AWS Budgets**: コスト、使用量、RI / Savings Plans の使用率・カバレッジに対してしきい値を設定し、超過時（または予測超過時）に SNS やメールでアラートを送信したり、IAM ポリシー適用などの自動アクションを実行できます。
+- **AWS Cost and Usage Report (CUR)**: 最も詳細で包括的な請求・使用量データを S3 バケットへ出力します。Athena、Redshift、Quick 等と連携して詳細なコスト分析を行う際に使用します。
+- **AWS Compute Optimizer**: 機械学習を用いて CloudWatch メトリクスを分析し、EC2 インスタンス、Auto Scaling グループ、EBS ボリューム、Lambda 関数、ECS サービス（Fargate）の最適なサイズ（ライトサイジング）を推奨します。
+
+### AWS Systems Manager (SSM):
+- EC2 インスタンスやオンプレミスサーバーの運用管理を一元化するハイブリッド管理サービスです。
+  - **Session Manager**: 踏み台ホストや SSH ポート（22番）開放・鍵ペア管理なしで、IAM 権限とブラウザ/CLI 経由で安全にインスタンスへシェル接続でき、操作ログを S3 / CloudWatch Logs に記録できます。
+  - **Parameter Store**: 設定データやシークレット（KMS 暗号化対応の SecureString）を階層的に管理する低コストなストレージです（Secrets Manager のような自動ローテーション機能は組み込まれていません）。
+  - **Patch Manager / Run Command / Automation**: 複数サーバーへの OS パッチ適用やコマンド実行、運用タスクの自動化を行います。
+
+### AWS Service Catalog / Well-Architected Tool / Health Dashboard:
+- **AWS Service Catalog**: IT 管理者が承認済みの CloudFormation テンプレート（製品ポートフォリオ）を作成・公開し、利用者がガバナンスを維持したままセルフサービスでデプロイできるようにします。
+- **AWS Well-Architected Tool**: Well-Architected フレームワークの 6 つの柱（運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性）に沿ってワークロードをレビューし、改善計画を管理します。
+- **AWS Health Dashboard**: AWS サービス全体の稼働状況や、自身のアカウントに影響する障害・計画メンテナンス（スケジュールイベント）の通知・対策を確認できます。EventBridge と連携した自動通知も可能です。
+
+## Application Integration, Compute, and Machine Learning
+
+### AWS Step Functions:
+- 複数の AWS サービス（Lambda、ECS、Batch、DynamoDB、SNS、SQS、Glue 等）をビジュアルなステートマシンとして連携させ、分散アプリケーションやサーバーレスワークフローをオーケストレーションするサービスです。
+- エラーハンドリング・リトライ・並列実行・条件分岐・人間による承認待ち（コールバックパターン）を組み込みでサポートします。長時間実行（最長 1 年）には **Standard ワークフロー**、高頻度・短時間（最大 5 分）のイベント処理には **Express ワークフロー** を選択します。
+
+### Amazon EventBridge（旧名称: Amazon CloudWatch Events）:
+- AWS サービス、カスタムアプリケーション、サードパーティ SaaS（Zendesk、Datadog、Stripe 等）からのイベントを疎結合にルーティングするサーバーレスイベントバスです。
+- コンテンツベースの高度なフィルタリング、複数ターゲットへの同時配信、スキーマレジストリ、イベントのアーカイブ＆リプレイ、スケジュール実行（EventBridge Scheduler）を提供します。
+
+### Amazon AppFlow:
+- Salesforce、SAP、ServiceNow、Slack などの SaaS アプリケーションと、Amazon S3 や Amazon Redshift などの AWS サービス間で、コードを書かずに安全にデータを双方向転送・変換できるフルマネージド統合サービスです。AWS PrivateLink 経由のプライベート転送にも対応します。
+
+### コンテナ・バッチ・エッジコンピューティング:
+- **Amazon ECR (Elastic Container Registry)**: Docker / OCI コンテナイメージを安全に保存・管理・デプロイできるフルマネージドコンテナレジストリです。ECS、EKS、Lambda とシームレスに統合され、脆弱性スキャンやライフサイクルポリシーをサポートします。
+- **AWS Batch**: 数十万規模のバッチコンピューティングジョブを効率的に計画・スケジュール・実行するフルマネージドサービスです。ジョブの要件に応じて EC2（オンデマンド / スポット）や Fargate のリソースを自動プロビジョニングします（Lambda の 15 分制限を超える長時間バッチ処理に最適）。
+- **AWS Outposts**: AWS が設計した物理インフラストラクチャをオンプレミスのデータセンターに設置し、AWS と同じ API・ツール・サービスを低レイテンシーなローカル環境やデータレジデンシー要件のある環境で利用できるハイブリッドソリューションです。
+- **AWS Wavelength**: 通信事業者の 5G ネットワークのエッジに AWS のコンピュート・ストレージを埋め込み、モバイル端末や IoT 向けに超低レイテンシーなアプリケーションを提供します。
+- **AWS Amplify**: Web およびモバイルアプリケーションのフロントエンドホスティング、認証（Cognito）、API、CI/CD を迅速に構築・デプロイできる開発プラットフォームです。
+
+### マネージド AI / 機械学習サービス（SAA-C03 試験範囲）:
+SAA-C03 では、専門知識不要で API 経由で組み込めるマネージド AI サービスの適切なユースケース選択が頻出します：
+- **Amazon SageMaker AI（旧名称: Amazon SageMaker）**: 機械学習モデルの構築・トレーニング・デプロイをエンドツーエンドで支援するフルマネージド ML プラットフォームです。
+- **Amazon Rekognition**: 画像・動画内のオブジェクト検出、顔認識・顔比較、テキスト検出、不適切なコンテンツのモデレーションを行います。
+- **Amazon Comprehend**: 自然言語処理（NLP）を用いてテキストから感情分析、キーフレーズ抽出、エンティティ認識、言語検出、PII 検出を行います。
+- **Amazon Textract**: スキャンされた文書や PDF・フォーム・表から、単純な OCR を超えてテキストや構造化データ（キーバリューペア・テーブル）を自動抽出します。
+- **Amazon Transcribe**: 音声データ（コールセンター録音、動画音声等）をテキストへ自動変換（音声認識 / Speech-to-Text）します。PII の自動マスキングにも対応します。
+- **Amazon Polly**: テキストを自然な音声に変換（音声合成 / Text-to-Speech）します。
+- **Amazon Translate**: ニューラル機械翻訳を用いてテキストを多言語へ高速かつ高精度に翻訳します。
+- **Amazon Lex**: 音声およびテキストによる会話型インターフェース（チャットボット）を構築するサービスです（Amazon Alexa と同じ基盤技術）。
+
 ## Miscellaneous
 
 以下のセクションには、試験に出題される可能性のあるサービス、機能、およびテクニックが含まれています。これらは AWS を使用するエンジニアとして知っておくと非常に有用でもあります。以下の項目が試験に出題された場合でも、詳細までは問われず、名称の背後にある意味を知っていれば十分です。キャリアのために各項目を深く学ぶことは素晴らしいアイデアですが、試験対策としては必須ではありません。
@@ -1667,17 +1869,13 @@ AWS Organizationsは、複数のAWSアカウントを1つの組織に統合し�
 - 一時的なセキュリティ認証情報は、IAM ユーザーが使用できる長期的なアクセスキーの認証情報とほぼ同じように機能します。
 - 一時的なセキュリティ認証情報は、その名の通り短期的なものです。数分から数時間持続するように設定できます。クレデンシャルの有効期限が切れると、AWSはそのクレデンシャルを認識しなくなり、そのクレデンシャルを使って行われたAPIリクエストからのアクセスを一切許可しなくなる。
 
-### OpsWorksとは何か?
-- AWS OpsWorksは、ChefとPuppetのマネージドインスタンスを提供する構成管理サービスだ。ChefとPuppetは、コードを使用してサーバーの構成を自動化できる自動化プラットフォームです。
-- OpsWorksを使用すると、ChefとPuppetを使用して、Amazon EC2インスタンスまたはオンプレミスのコンピュート環境全体でサーバーを構成、デプロイ、管理する方法を自動化できる。
-- OpsWorksには、AWS Opsworks for Chef Automate、AWS OpsWorks for Puppet Enterprise、AWS OpsWorks Stacksの3つの製品がある。
-- AWS OpsWorks Stacksでは、AWSとオンプレミス上のアプリケーションとサーバーを管理できる。OpsWorks Stacksを使用すると、ロードバランシング、データベース、アプリケーションサーバーなどの異なるレイヤーを含むスタックとしてアプリケーションをモデル化できます。
-- OpsWorks Stacksは、各レイヤーにAmazon EC2インスタンスをデプロイして構成したり、Amazon RDSデータベースなどの他のリソースに接続したりできるほど複雑です。
+### OpsWorksとは何か?（※サービス終了・SAA-C03 試験対象外）
+> **トラッキング注記**: AWS OpsWorks Stacks は 2024 年 5 月にサービス終了（EOL）となり、SAA-C03 の試験対象外です。新規構成管理には **AWS Systems Manager** や **AWS CloudFormation**、**AWS Elastic Beanstalk** を使用します。
+- AWS OpsWorksは、ChefとPuppetのマネージドインスタンスを提供する構成管理サービスでした。ChefとPuppetは、コードを使用してサーバーの構成を自動化できる自動化プラットフォームです。
 
-### Elastic Transcoderとは何か?
-- クラウド上のメディア・トランスコーダー。基本的には、メディアファイルを元のフォーマットから、電話、タブレット、PCなど、指定されたメディアフォーマットに変換するサービスです。
-- 様々なメディアタイプに対応しているため、出来上がりの品質は信頼できる。
-- Elastic Transcoderでは、トランスコード作業の分単位と、完成した作業の解像度ごとに料金を支払います。
+### Elastic Transcoderとは何か?（※2026年10月29日改訂で SAA-C03 試験対象外・サービス廃止）
+> **トラッキング注記**: Amazon Elastic Transcoder は **2026年10月29日の SAA-C03 試験ガイド v1.1 改訂で試験対象（In-Scope）から除外**されました（後継サービスは **AWS Elemental MediaConvert** です）。
+- クラウド上のメディア・トランスコーダー。基本的には、メディアファイルを元のフォーマットから、電話、タブレット、PCなど、指定されたメディアフォーマットに変換するサービスでした。
 
 ### AWS Directory Serviceとは何か?
 - AWS Directory Serviceは、Amazon Cloud DirectoryとMicrosoft Active Directory（AD）を他のAWSサービスで使用するための複数の方法を提供します。- ディレクトリは、ユーザー、グループ、デバイスに関する情報を格納し、管理者は情報やリソースへのアクセスを管理するために使用する。
@@ -1712,17 +1910,19 @@ AWS Organizationsは、複数のAWSアカウントを1つの組織に統合し�
 - コンテナ用のサーバーレス・コンピュートであるAWS Fargateを使ってEKSを実行できる。Fargateは、サーバーのプロビジョニングと管理の必要性を排除し、アプリケーションごとにリソースを指定して支払うことができ、設計によるアプリケーションの分離によってセキュリティを向上させます。
 - Amazon EKSは多くのAWSサービスと統合されており、アプリケーションにスケーラビリティとセキュリティを提供します。これらのサービスには、負荷分散のためのElastic Load Balancing、認証のためのIAM、分離のためのAmazon VPC、ロギングのためのAWS CloudTrailが含まれます。
 
-### What does pilot light mean?
-- パイロット・ライトという言葉は、クラウド上で環境の最小バージョンが常に稼働しているディザスタリカバリ・シナリオを説明するためによく使われる。
-- パイロット・ライトのアイデアは、ガス・ヒーターに由来するアナロジーだ。ガスストーブでは、常に点いている小さな炎が炉全体に素早く点火し、家を暖めることができる。このシナリオは、バックアップとリストアのシナリオに似ている。
-- 例えば、AWSを使えば、システムの最も重要なコアエレメントをAWSで構成し実行することで、パイロットランプを維持することができる。リカバリーの時期が来たら、常に稼働している重要なコアを中心に、フルスケールの本番環境を迅速にプロビジョニングすることができる。
+### ディザスタリカバリ（DR）の 4 戦略（Backup & Restore / Pilot Light / Warm Standby / Multi-Site Active-Active）
+SAA-C03 では、RTO（目標復旧時間）・RPO（目標復旧時点）およびコストのトレードオフに応じて以下の 4 つの DR 戦略から適切なものを選択する問題が頻出します（上から順に低コスト・高 RTO/RPO、下に行くほど高コスト・低 RTO/RPO）：
+- **Backup and Restore（バックアップ＆リストア）**: データのみを別リージョン（S3 / AWS Backup 等）に定期バックアップしておき、災害時にインフラを新規プロビジョニングして復元する方式。最も低コストだが RTO/RPO は数時間単位。
+- **Pilot Light（パイロットライト）**: データベースなどのコアデータのみを別リージョンへ継続的にレプリケートして稼働させ、アプリケーションサーバー等は停止または未起動のままにしておく方式。災害時にアプリ層を迅速にスケールアウトして復旧します（ガスヒーターの種火のアナロジー）。
+- **Warm Standby（ウォームスタンバイ）**: 本番環境の縮小版（最小構成のアプリ層＋DB）を別リージョンで常時稼働させておく方式。災害時は縮小環境をフルスケールへ拡張してトラフィックを切り替えるため、Pilot Light より短い RTO（数分）を実現します。
+- **Multi-Site Active-Active（マルチサイト アクティブ-アクティブ）**: 複数リージョンで本番環境を同時にフル稼働させ、Route 53 等でトラフィックを分散する方式。コストは最も高いが、ほぼゼロダウンタイム（RPO/RTO ほぼゼロ）を実現します。
 
-### What are Blue-Green deployments?
+### Blue-Green デプロイメントとは何か?
 - デプロイメントを自動化する際の課題の1つは、テストの最終段階から本番環境へのカットオーバーです。通常、ダウンタイムを最小限に抑えるために、これを迅速に行う必要があります。
 - Blue-Greenデプロイメントアプローチは、可能な限り同一の2つの本番環境を確保することでこれを実現します。いつでもそのうちの1つ（例ではブルーとします）が本番環境です。ソフトウェアの新しいリリースを準備する際、最終段階のテストをグリーン環境で行います。ソフトウェアがグリーン環境で動作するようになったら、ルーターを切り替えて、すべての着信リクエストがグリーン環境に行くようにします。
 - ブルー・グリーン・デプロイメントでは、ロールバックも迅速に行える。何か問題が発生したら、ルーターをブルー環境に戻す。
-- CloudFormationとCodeDeploy（AWS版のJenkins）はどちらもこのデプロイ手法をサポートしている。
-- 
+- CloudFormation、Elastic Beanstalk、CodeDeploy、Route 53（加重ルーティング）などがこのデプロイ手法をサポートしている。
+
 ### Amazon Data Lifecycle Managerとは何か?
 - Amazon Data Lifecycle Manager（Amazon DLM）を使用して、Amazon EBSボリュームをバックアップするために取得したスナップショットの作成、保持、および削除を自動化できます。
 - スナップショット管理を自動化すると、以下のことが可能になります：
@@ -1747,10 +1947,44 @@ AWS Organizationsは、複数のAWSアカウントを1つの組織に統合し�
 ### AWS Configとは何か?
 - AWS Configは、AWSリソースの構成の評価、監査、および評価を可能にするサービスです。Configは、AWSリソースの構成を継続的に監視、記録し、記録された構成と目的の構成との評価を自動化することができます。
 - Configを使用すると、AWSリソース間の構成と関係の変更を確認し、リソースの構成履歴を詳細に調べ、社内ガイドラインで指定された構成に対する全体的なコンプライアンスを判断できます。これにより、コンプライアンス監査、セキュリティ分析、変更管理、および運用上のトラブルシューティングを簡素化できます。
-- AWS Configでは以下のことが可能です： -        
-  - AWS リソースの構成を評価し、必要な設定を行う。-         
-  - AWS アカウントに関連付けられているサポートされているリソースの現在の構成のスナップショットを取得する。-        
-  - アカウントに存在する 1 つ以上のリソースの構成を取得します。-       
-  - 1つまたは複数のリソースの過去の構成を取得します。-     
-  - リソースが作成、変更、削除されるたびに通知を受け取る。    
-  - リソース間の関係を表示する。例えば、特定のセキュリティグループを使用するすべてのリソースを検索したい場合など。
+- AWS Configでは以下のことが可能です：
+  - AWS リソースの構成を評価し、必要な設定を行う。
+  - AWS アカウントに関連付けられているサポートされているリソースの現在の構成のスナップショットを取得する。
+  - アカウントに存在する 1 つ以上のリソースの構成を取得する。
+  - 1 つまたは複数のリソースの過去の構成を取得する。
+  - リソースが作成、変更、削除されるたびに通知を受け取る。
+  - リソース間の関係を表示する（例：特定のセキュリティグループを使用するすべてのリソースを検索する）。
+
+## Service Name Changes and Deprecation Tracking
+
+過去の教材やドキュメント・問題集と現行の AWS 公式表現との対応を把握できるよう、SAA-C03 に関連する主なサービス名称変更・後継機能・試験範囲の変更を以下にトラッキングしています（2026年12月時点・SAA-C03 試験ガイド v1.1 準拠）。
+
+### サービス名称変更（リブランド）
+| 旧名称 | 現名称（SAA-C03 準拠） | 備考 |
+| --- | --- | --- |
+| Amazon Elasticsearch Service | **Amazon OpenSearch Service** | 全文検索・ログ分析サービス |
+| Amazon CloudWatch Events | **Amazon EventBridge** | イベントバス・スケジューラ・SaaS 連携へ拡張 |
+| AWS Single Sign-On (AWS SSO) | **AWS IAM Identity Center** | マルチアカウント・SaaS 向け SSO |
+| Amazon Kinesis Data Firehose | **Amazon Data Firehose** | ストリーミングデータのニアリアルタイム配信 |
+| Amazon Kinesis Data Analytics | **Amazon Managed Service for Apache Flink** | ストリーミングデータのリアルタイム分析 |
+| Amazon QuickSight | **Amazon Quick** | 試験ガイド上で Amazon Quick として記載 |
+| Amazon SageMaker | **Amazon SageMaker AI** | 試験ガイド上で Amazon SageMaker AI として記載 |
+| Amazon S3 Glacier | **Amazon S3 Glacier Flexible Retrieval** | Instant Retrieval / Flexible Retrieval / Deep Archive の 3 階層へ整理 |
+
+### 推奨後継機能・アーキテクチャへの移行
+| 旧機能 / レガシー方式 | 現在の推奨後継 | 備考 |
+| --- | --- | --- |
+| CloudFront Origin Access Identity (OAI) | **Origin Access Control (OAC)** | SSE-KMS や全リージョン S3 に対応 |
+| EC2 Auto Scaling 起動設定 (Launch Configurations) | **起動テンプレート (Launch Templates)** | バージョン管理・複数インスタンスタイプ混在対応 |
+| Classic Load Balancer (CLB) | **ALB / NLB / GWLB** | 用途（L7 / L4 / L3）に応じて選択 |
+| NAT インスタンス | **NAT ゲートウェイ** | フルマネージド・AZ 内高可用性 |
+| AWS Server Migration Service (SMS) / CloudEndure Migration | **AWS Application Migration Service (AWS MGN)** | サーバーのリフト＆シフト移行 |
+| CloudFront RTMP ディストリビューション | **Web ディストリビューション（HLS / DASH）** | RTMP は 2020年12月に廃止済み |
+
+### 廃止・SAA-C03 試験範囲からの除外
+| サービス名 | ステータス | 備考 |
+| --- | --- | --- |
+| **Amazon Elastic Transcoder** | 試験対象外（廃止） | **2026年10月29日改訂（v1.1）** で SAA-C03 試験対象（In-Scope）から除外。後継は AWS Elemental MediaConvert |
+| **AWS OpsWorks** | サービス終了・試験対象外 | OpsWorks Stacks は 2024年5月に終了。後継は AWS Systems Manager / CloudFormation 等 |
+| **AWS Snowmobile** | 新規受付終了 | 大規模転送は複数 Snowball Edge または Direct Connect / DataSync を使用 |
+| **スケジュールリザーブドインスタンス** | 新規購入終了 | 現在は Savings Plans / Capacity Reservations 等を使用 |
