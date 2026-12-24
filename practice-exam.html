@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAA-C03 想定模擬試験 | 実試験 CBT シミュレーター</title>
+<style>
+  :root {
+    --aws-navy: #232f3e;
+    --aws-navy-dark: #161e29;
+    --aws-orange: #ff9900;
+    --aws-orange-hover: #ec7211;
+    --aws-blue: #0972d3;
+    --aws-blue-soft: #f2f8fd;
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --border: #d5dbdb;
+    --text: #16191f;
+    --muted: #545b64;
+    --success: #037f0c;
+    --success-bg: #f2fcf3;
+    --danger: #d91515;
+    --danger-bg: #fff5f5;
+    --flag: #d45b07;
+    --flag-bg: #fff8ee;
+    --radius: 8px;
+    accent-color: var(--aws-blue);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Top CBT Header */
+  header.cbt-header {
+    background: var(--aws-navy);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 3px solid var(--aws-orange);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .exam-badge {
+    background: var(--aws-orange);
+    color: #16191f;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+  .exam-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0;
+  }
+  .exam-switcher {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .exam-tab {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .exam-tab.active {
+    background: var(--aws-orange);
+    color: #16191f;
+    border-color: var(--aws-orange);
+  }
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .timer-box {
+    background: var(--aws-navy-dark);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .timer-box.warning {
+    background: #7a1212;
+    border-color: #ff6b6b;
+    color: #fff;
+  }
+  /* Start Screen */
+  .start-screen, .result-screen {
+    max-width: 860px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+  .meta-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem;
+  }
+  .meta-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: block;
+  }
+  .meta-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .mode-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 1.25rem;
+  }
+  .mode-option {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    background: #fff;
+  }
+  .mode-option:has(input:checked) {
+    border-color: var(--aws-blue);
+    background: var(--aws-blue-soft);
+  }
+  .mode-option input {
+    margin-top: 0.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  /* Exam Workspace */
+  .exam-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 1.25rem;
+    max-width: 1280px;
+    width: 100%;
+    margin: 1.25rem auto;
+    padding: 0 1rem 5.5rem;
+  }
+  @media (max-width: 900px) {
+    .exam-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .question-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-number {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--aws-navy);
+  }
+  .pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #eef2f6;
+    color: #2c3e50;
+  }
+  .pill.multi {
+    background: #e8f4fd;
+    color: var(--aws-blue);
+    border: 1px solid #b6daf7;
+  }
+  .q-text {
+    font-size: 1.03rem;
+    margin: 0 0 1.25rem;
+    white-space: pre-wrap;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .option-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .option-label {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .option-label:hover {
+    border-color: #879596;
+    background: #fafbfc;
+  }
+  .option-label:has(input:checked) {
+    border-color: var(--aws-blue);
+    background: var(--aws-blue-soft);
+  }
+  .option-label.struck {
+    opacity: 0.55;
+    text-decoration: line-through;
+    background: #f8f9fa;
+  }
+  .option-label.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+  .option-label.incorrect {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .option-label input {
+    margin-top: 0.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+  }
+  .option-key {
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 1.2rem;
+  }
+  .strike-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 0.55rem;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.8rem;
+    title: "消去法（打ち消し線）";
+  }
+  .strike-btn:hover {
+    background: #f0f2f4;
+    color: var(--text);
+  }
+  .study-feedback {
+    margin-top: 1.1rem;
+    padding: 1rem;
+    border-radius: 6px;
+    border-left: 4px solid var(--aws-blue);
+    background: #f8fafc;
+  }
+  .study-feedback.ok {
+    border-left-color: var(--success);
+    background: var(--success-bg);
+  }
+  .study-feedback.ng {
+    border-left-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  /* Side Navigator */
+  aside.nav-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    height: fit-content;
+    position: sticky;
+    top: 4.5rem;
+  }
+  .nav-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+  .filter-btn {
+    flex: 1;
+    font-size: 0.76rem;
+    padding: 0.3rem 0.2rem;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .filter-btn.active {
+    background: var(--aws-navy);
+    color: #fff;
+    border-color: var(--aws-navy);
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .nav-cell {
+    position: relative;
+    padding: 0.45rem 0;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .nav-cell.answered {
+    background: #e6f2fc;
+    border-color: var(--aws-blue);
+    color: var(--aws-blue);
+  }
+  .nav-cell.current {
+    outline: 2px solid var(--aws-orange);
+    outline-offset: 1px;
+  }
+  .nav-cell.flagged::after {
+    content: "⚑";
+    position: absolute;
+    top: -4px;
+    right: 2px;
+    font-size: 0.68rem;
+    color: var(--flag);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  /* Bottom CBT Footer */
+  footer.cbt-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 20;
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+  }
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+  }
+  .btn:hover:not(:disabled) {
+    background: #f0f2f4;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--aws-orange);
+    border-color: var(--aws-orange);
+    color: #16191f;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--aws-orange-hover);
+    border-color: var(--aws-orange-hover);
+    color: #fff;
+  }
+  .btn-blue {
+    background: var(--aws-blue);
+    border-color: var(--aws-blue);
+    color: #fff;
+  }
+  .btn-blue:hover:not(:disabled) {
+    background: #0657a3;
+  }
+  .btn-flag.active {
+    background: var(--flag-bg);
+    border-color: var(--flag);
+    color: var(--flag);
+  }
+  .btn-full {
+    width: 100%;
+  }
+  /* Native Dialog (Modern Web Guidance) */
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    max-width: 460px;
+    width: calc(100% - 2rem);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  }
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgba(22, 30, 41, 0.55);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  dialog h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+  }
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  /* Result Screen */
+  .score-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+  }
+  .score-hero.pass {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+  }
+  .score-hero.fail {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+  }
+  .score-num {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .domain-bar-row {
+    margin-bottom: 0.75rem;
+  }
+  .domain-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .bar-track {
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--aws-blue);
+    border-radius: 999px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    margin-top: 0.9rem;
+    background: #fff;
+  }
+  .review-item.ok { border-left: 4px solid var(--success); }
+  .review-item.ng { border-left: 4px solid var(--danger); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="cbt-header">
+  <div class="brand-group">
+    <span class="exam-badge" id="hdr-code"></span>
+    <h1 class="exam-title" id="hdr-title"></h1>
+    
+  </div>
+  <div class="status-bar hidden" id="exam-status-bar">
+    <span id="hdr-progress">問 1 / 15</span>
+    <span id="hdr-mode" class="pill">本番試験モード</span>
+    <span class="timer-box" id="hdr-timer" aria-live="off">00:00</span>
+  </div>
+</header>
+
+<!-- Start Screen -->
+<main class="start-screen" id="start-screen">
+  <section class="card">
+    <h2 style="margin-top:0" id="start-heading"></h2>
+    <p style="color:var(--muted); margin-top:0.25rem;">
+      AWS 認定試験（Pearson VUE CBT）と同様の操作感で練習できる想定模擬試験です。タイマー、問題ナビゲーター、見直しフラグ、選択肢の消去法（打ち消し線）、分野別スコア分析に対応しています。
+    </p>
+    <div class="meta-grid">
+      <div class="meta-item"><span class="meta-label">問題数</span><span class="meta-value" id="meta-count"></span></div>
+      <div class="meta-item"><span class="meta-label">制限時間</span><span class="meta-value" id="meta-time"></span></div>
+      <div class="meta-item"><span class="meta-label">合格ライン（換算）</span><span class="meta-value" id="meta-pass"></span></div>
+      <div class="meta-item"><span class="meta-label">出題形式</span><span class="meta-value">択一 / 複数選択</span></div>
+    </div>
+
+    <div class="mode-selector" role="radiogroup" aria-label="受験モード選択">
+      <label class="mode-option">
+        <input type="radio" name="examMode" value="exam" checked>
+        <div>
+          <strong>本番試験モード（CBT）</strong>
+          <div style="font-size:0.84rem; color:var(--muted);">全問回答して終了後にまとめて採点・解説を表示します。</div>
+        </div>
+      </label>
+      <label class="mode-option">
+        <input type="radio" name="examMode" value="study">
+        <div>
+          <strong>学習モード（即時解説）</strong>
+          <div style="font-size:0.84rem; color:var(--muted);">1 問ごとに「解答を確認」でその場で正誤と解説を確認できます。</div>
+        </div>
+      </label>
+    </div>
+
+    <label class="check-row">
+      <input type="checkbox" id="opt-shuffle" checked>
+      <span>問題の出題順をシャッフルする</span>
+    </label>
+
+    <button type="button" class="btn btn-primary" id="btn-start" style="font-size:1rem; padding:0.7rem 1.8rem;">
+      試験を開始する
+    </button>
+  </section>
+</main>
+
+<!-- Exam Workspace -->
+<div class="exam-layout hidden" id="exam-workspace">
+  <main class="question-panel">
+    <div class="q-header">
+      <span class="q-number" id="q-number">問 1</span>
+      <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+        <span class="pill" id="q-domain"></span>
+        <span class="pill multi hidden" id="q-multi-badge">2 つ選択</span>
+      </div>
+    </div>
+    <p class="q-text" id="q-text"></p>
+    <div class="options-list" id="options-list"></div>
+
+    <div style="margin-top:1rem;" id="study-controls" class="hidden">
+      <button type="button" class="btn btn-blue" id="btn-check-study">この問題の解答を確認</button>
+    </div>
+    <div class="study-feedback hidden" id="study-feedback"></div>
+  </main>
+
+  <aside class="nav-panel" aria-label="問題ナビゲーター">
+    <div class="nav-title">
+      <span>問題ナビゲーター</span>
+      <span style="font-size:0.8rem; color:var(--muted);" id="nav-answered-count">0 / 15 回答済</span>
+    </div>
+    <div class="filter-tabs" role="group" aria-label="問題フィルタ">
+      <button type="button" class="filter-btn active" data-filter="all">すべて</button>
+      <button type="button" class="filter-btn" data-filter="unanswered">未回答</button>
+      <button type="button" class="filter-btn" data-filter="flagged">フラグ</button>
+    </div>
+    <div class="nav-grid" id="nav-grid"></div>
+    <div class="legend">
+      <span>■ 白: 未回答</span>
+      <span style="color:var(--aws-blue);">■ 青: 回答済</span>
+      <span style="color:var(--flag);">⚑: 見直し</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-full" id="btn-open-finish">試験を終了して採点</button>
+  </aside>
+</div>
+
+<footer class="cbt-footer hidden" id="exam-footer">
+  <button type="button" class="btn" id="btn-prev">← 前の問題</button>
+  <button type="button" class="btn btn-flag" id="btn-flag">⚑ 見直しフラグ</button>
+  <button type="button" class="btn btn-blue" id="btn-next">次の問題 →</button>
+</footer>
+
+<!-- Result Screen -->
+<main class="result-screen hidden" id="result-screen">
+  <section class="card">
+    <div class="score-hero" id="score-hero">
+      <div>
+        <div style="font-size:0.9rem; font-weight:700;" id="result-status-label"></div>
+        <div class="score-num" id="result-score"></div>
+        <div style="font-size:0.88rem; color:var(--muted);" id="result-detail"></div>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btn-retry">もう一度受験する</button>
+      </div>
+    </div>
+
+    <h3 style="margin-top:0">分野別スコア分析</h3>
+    <div id="domain-breakdown"></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem;">
+      <h3 style="margin:0">解答・解説レビュー</h3>
+      <div style="display:flex; gap:0.4rem;">
+        <button type="button" class="filter-btn active" id="rev-all" style="padding:0.35rem 0.7rem;">すべて</button>
+        <button type="button" class="filter-btn" id="rev-wrong" style="padding:0.35rem 0.7rem;">不正解のみ</button>
+      </div>
+    </div>
+    <div id="review-list"></div>
+  </section>
+</main>
+
+<!-- Finish Confirmation Modal (Native dialog) -->
+<dialog id="finish-dialog" aria-labelledby="finish-dialog-title">
+  <h1 id="finish-dialog-title">試験を終了して採点しますか？</h1>
+  <p id="finish-dialog-summary" style="margin:0; color:var(--muted);"></p>
+  <form method="dialog" class="dialog-actions">
+    <button value="cancel" class="btn" autofocus>試験に戻る</button>
+    <button value="submit" class="btn btn-primary">採点する</button>
+  </form>
+</dialog>
+
+<script>
+const EXAMS = {"SAA-C03": {"code": "SAA-C03", "title": "AWS Certified Solutions Architect - Associate (SAA-C03)", "shortTitle": "SAA-C03 想定模擬試験", "durationMinutes": 35, "passingScore": 720, "domains": ["分野 1: セキュアなアーキテクチャの設計 (30%)", "分野 2: レジリエントなアーキテクチャの設計 (26%)", "分野 3: 高パフォーマンスなアーキテクチャの設計 (24%)", "分野 4: コストを最適化したアーキテクチャの設計 (20%)"], "questions": [{"id": 1, "domain": 0, "multi": false, "text": "ある企業は Amazon S3 バケットに保存された機密コンテンツを Amazon CloudFront 経由でのみ配信したいと考えています。S3 バケットは SSE-KMS で暗号化されており、バケットへの直接アクセスは完全にブロックする必要があります。最もセキュアで AWS が推奨する構成はどれですか？", "options": ["CloudFront の Origin Access Identity (OAI) を作成し、S3 バケットポリシーで OAI からのアクセスのみを許可する。", "CloudFront の Origin Access Control (OAC) を設定し、S3 バケットポリシーと KMS キーポリシーで CloudFront からのアクセスを許可する。", "S3 バケットの静的ウェブサイトホスティングを有効にし、CloudFront からカスタムヘッダーを送信してバケットポリシーで検証する。", "すべてのオブジェクトに対して有効期限付きの署名付き URL を発行し、CloudFront のオリジンとして設定する。"], "answer": [1], "explanation": "SSE-KMS で暗号化された S3 オブジェクトを CloudFront 経由でのみ配信する場合、レガシーな OAI（SSE-KMS 非対応）ではなく、推奨後継機能である Origin Access Control (OAC) を使用し、S3 バケットポリシーと KMS キーポリシーの両方で CloudFront サービスプリンシパルを許可します。"}, {"id": 2, "domain": 0, "multi": false, "text": "規制要件により、監査ログを保存する Amazon S3 バケットでは、書き込み後 7 年間はルートユーザーを含む誰であってもオブジェクトを削除・上書きできないようにする必要があります。最も適切な設定はどれですか？", "options": ["S3 バージョニングと MFA Delete を有効化する。", "S3 バージョニングと S3 Object Lock（ガバナンスモード）を有効化し、保持期間を 7 年に設定する。", "S3 バージョニングと S3 Object Lock（コンプライアンスモード）を有効化し、保持期間を 7 年に設定する。", "S3 バケットポリシーですべてのプリンシパルに対して s3:DeleteObject を明示的に Deny する。"], "answer": [2], "explanation": "S3 Object Lock のコンプライアンスモード（WORM）を使用すると、保持期間中は AWS アカウントのルートユーザーであってもオブジェクトの削除や保持期間の短縮ができません。ガバナンスモードは特別な権限を持つユーザーが上書き可能です。"}, {"id": 3, "domain": 0, "multi": true, "text": "ある企業はプライベートサブネット内の EC2 インスタンスから、インターネットを経由せずに Amazon S3 および AWS Secrets Manager に安全にアクセスする必要があります。また、データ転送コストとセキュリティリスクを最小限に抑えたいと考えています。適切な組み合わせを 2 つ選択してください。", "options": ["Amazon S3 用に VPC ゲートウェイエンドポイントを作成し、プライベートサブネットのルートテーブルを更新する。", "AWS Secrets Manager 用に VPC インターフェースエンドポイント（AWS PrivateLink）を作成する。", "パブリックサブネットに NAT ゲートウェイを作成し、すべての AWS サービスへの通信をルーティングする。", "AWS Secrets Manager 用に VPC ゲートウェイエンドポイントを作成する。", "プライベートサブネットにインターネットゲートウェイを直接アタッチする。"], "answer": [0, 1], "explanation": "Amazon S3 と DynamoDB は無料の VPC ゲートウェイエンドポイントに対応しています。Secrets Manager を含むその他のほとんどの AWS サービスは AWS PrivateLink ベースの VPC インターフェースエンドポイントを使用します。"}, {"id": 4, "domain": 0, "multi": false, "text": "ある企業は AWS Organizations を使用して 30 個の AWS アカウントを運用しています。すべてのメンバーアカウントで Amazon EC2 の起動を東京リージョン（ap-northeast-1）のみに制限し、管理者が誤って他リージョンにリソースを作成することを防ぐ最も効果的な方法はどれですか？", "options": ["各アカウントのすべての IAM ユーザーにインラインポリシーを手動でアタッチする。", "AWS Config ルールを設定して、他リージョンで作成された EC2 インスタンスを自動検知する。", "AWS Organizations でサービスコントロールポリシー（SCP）を作成し、aws:RequestedRegion 条件キーで ap-northeast-1 以外のアクションを拒否してルート OU にアタッチする。", "AWS IAM Identity Center のアクセス許可セットで東京リージョンのみを許可する。"], "answer": [2], "explanation": "AWS Organizations の SCP（サービスコントロールポリシー）は予防的ガードレールとして機能し、ルート OU に適用することで全メンバーアカウントの IAM ユーザー・ロールの最大権限を確実に制限できます。"}, {"id": 5, "domain": 1, "multi": false, "text": "ある EC サイトは注文処理システムを運用しています。セール時に注文リクエストが急増すると、バックエンドのデータベース書き込み処理が追いつかず注文が失敗することがあります。注文データを一切失わず、かつ重複処理や順序の逆転を防ぎながらコンポーネントを疎結合にする最適なサービスはどれですか？", "options": ["Amazon SNS スタンダードトピック", "Amazon SQS スタンダードキュー", "Amazon SQS FIFO キュー", "Amazon EventBridge イベントバス"], "answer": [2], "explanation": "Amazon SQS FIFO キューは、厳密な先入れ先出し（順序保証）と 1 回限りの処理（Exactly-once processing）を提供するため、注文処理など順序と重複排除が重要な疎結合ワークロードに最適です。"}, {"id": 6, "domain": 1, "multi": false, "text": "あるグローバル金融アプリケーションは Amazon Aurora PostgreSQL を使用しています。プライマリリージョン全体で障害が発生した場合でも、RPO を数秒以内、RTO を 1 分未満で別リージョンへフェイルオーバーできるアーキテクチャが求められています。最も適切な構成はどれですか？", "options": ["Amazon RDS for PostgreSQL の Multi-AZ 配置を有効にし、自動バックアップを別リージョンへコピーする。", "Amazon Aurora Global Database を構成し、セカンダリリージョンにリードレプリカクラスターを配置する。", "Amazon Aurora のクロスリージョンスナップショットコピーを 5 分ごとにスケジュール実行する。", "Amazon DynamoDB を単一リージョンで構成し、オンデマンドバックアップを有効化する。"], "answer": [1], "explanation": "Aurora Global Database はストレージレベルで通常 1 秒未満のレイテンシーで別リージョンへレプリケーションを行い、リージョン障害時にも 1 分未満でセカンダリクラスターを昇格できます。"}, {"id": 7, "domain": 1, "multi": false, "text": "ある企業は 12 個の VPC とオンプレミスのデータセンター（AWS Direct Connect および Site-to-Site VPN）を相互接続したいと考えています。VPC ピアリングのフルメッシュ構成では管理が煩雑になるため、単一の中央ハブでルーティングを一元管理できる最もスケーラブルなサービスはどれですか？", "options": ["AWS PrivateLink", "AWS Transit Gateway", "AWS Global Accelerator", "VPC エンドポイント"], "answer": [1], "explanation": "AWS Transit Gateway はハブ＆スポーク型のトランジットハブとして機能し、多数の VPC とオンプレミスネットワーク（VPN / Direct Connect）の相互接続とルーティングを一元管理できます。"}, {"id": 8, "domain": 1, "multi": false, "text": "ある重要な業務アプリケーションのディザスタリカバリ（DR）計画を策定しています。コストを中程度に抑えつつ、災害発生時には数分以内の RTO で復旧できるよう、別リージョンに最小構成のアプリケーションサーバーと同期済みデータベースを常時稼働させておく DR 戦略はどれですか？", "options": ["Backup and Restore（バックアップ＆リストア）", "Pilot Light（パイロットライト）", "Warm Standby（ウォームスタンバイ）", "Multi-Site Active-Active（マルチサイト アクティブ-アクティブ）"], "answer": [2], "explanation": "Warm Standby は本番環境の縮小版（最小構成のアプリ層＋DB）を別リージョンで常時稼働させ、災害時にスケールアウトして数分で復旧する戦略です。Pilot Light はコアデータ（DB）のみ稼働させアプリ層は停止状態です。"}, {"id": 9, "domain": 2, "multi": false, "text": "あるサーバーレスアプリケーションでは、多数の AWS Lambda 関数が同時実行されて Amazon RDS for MySQL データベースに接続します。トラフィック急増時にデータベースの最大接続数上限に達し、接続エラーが発生しています。最小限の運用負荷で問題を解決する方法はどれですか？", "options": ["Amazon RDS Proxy を導入し、Lambda 関数からの接続先を RDS Proxy エンドポイントに変更する。", "RDS インスタンスの前に Application Load Balancer (ALB) を配置して接続を分散する。", "Lambda 関数のメモリ割り当てを最大（10GB）に引き上げる。", "RDS の自動バックアップウィンドウを無効化する。"], "answer": [0], "explanation": "Amazon RDS Proxy はフルマネージドのコネクションプーリングを提供し、Lambda のようなサーバーレスからの大量同時接続を集約・再利用して DB 負荷と接続枯渇を防ぎます。"}, {"id": 10, "domain": 2, "multi": false, "text": "あるハイパフォーマンスコンピューティング（HPC）チームは、数百台の Linux EC2 インスタンスから同時にアクセスでき、サブミリ秒のレイテンシーと毎秒数百 GB のスループット、さらに Amazon S3 とのシームレスなデータ連携が可能な共有ファイルシステムを必要としています。最適なストレージサービスはどれですか？", "options": ["Amazon EFS (Standard)", "Amazon FSx for Windows File Server", "Amazon FSx for Lustre", "Amazon EBS (io2 Block Express)"], "answer": [2], "explanation": "Amazon FSx for Lustre は HPC や機械学習ワークロード向けに設計された高性能並列ファイルシステムで、サブミリ秒レイテンシー・高スループットに加え、S3 バケットとの直接統合をサポートします。"}, {"id": 11, "domain": 2, "multi": false, "text": "ある企業は S3 データレイクに毎日アップロードされる大量の CSV ファイルを Apache Parquet 形式へ自動変換し、スキーマをカタログ化して Amazon Athena で高速かつ低コストに SQL 分析したいと考えています。最も運用負荷の少ないサーバーレスな組み合わせはどれですか？", "options": ["EC2 インスタンス上で cron スクリプトを実行して変換し、RDS にロードする。", "AWS Glue クローラーで Glue Data Catalog を作成し、AWS Glue ETL ジョブで Parquet へ変換する。", "Amazon Redshift クラスターを常時稼働させて CSV をロードし、UNLOAD する。", "AWS DataSync を使用して CSV ファイルを Parquet 形式に変換する。"], "answer": [1], "explanation": "AWS Glue はサーバーレス ETL サービスであり、Glue クローラーによるスキーマ自動検出・Glue Data Catalog 登録、および CSV から列指向形式（Parquet）への変換を最小限の運用負荷で実現します。"}, {"id": 12, "domain": 2, "multi": false, "text": "ある企業は、VPC に出入りするすべてのネットワークトラフィックをサードパーティ製の仮想ファイアウォールアプライアンス群（IDS/IPS）に通して透過的に検査・自動スケーリングしたいと考えています。最適なロードバランサーはどれですか？", "options": ["Application Load Balancer (ALB)", "Network Load Balancer (NLB)", "Gateway Load Balancer (GWLB)", "Classic Load Balancer (CLB)"], "answer": [2], "explanation": "Gateway Load Balancer (GWLB) はレイヤー 3 で動作し、GENEVE プロトコルを用いてサードパーティ仮想ネットワークアプライアンス（ファイアウォール、IDS/IPS 等）への透過的なトラフィック転送とスケーリングを実現します。"}, {"id": 13, "domain": 3, "multi": false, "text": "ある企業は、不規則で予測困難なアクセスパターンを持つ数 TB のデータを Amazon S3 に保存しています。運用上のオーバーヘッドやデータ取り出し料金を発生させずに、ストレージコストを自動的に最適化したい場合、どの S3 ストレージクラスが最適ですか？", "options": ["S3 Standard-IA", "S3 One Zone-IA", "S3 Intelligent-Tiering", "S3 Glacier Flexible Retrieval"], "answer": [2], "explanation": "S3 Intelligent-Tiering はアクセスパターンが不明または変動するデータに対し、アクセス頻度に応じて自動的に最適な階層へ移動し、取り出し料金なしでコストを最適化します。"}, {"id": 14, "domain": 3, "multi": false, "text": "ある企業は今後 3 年間、安定したベースラインのコンピューティングワークロードを運用する予定です。現在は Amazon EC2 を使用していますが、1 年以内にインスタンスファミリーを変更したり、一部を AWS Fargate や AWS Lambda へ移行する可能性があります。柔軟性を維持しつつ最大のコスト削減を実現する購入オプションはどれですか？", "options": ["標準リザーブドインスタンス（3 年）", "EC2 Instance Savings Plans（3 年）", "Compute Savings Plans（3 年）", "オンデマンドキャパシティリザベーション"], "answer": [2], "explanation": "Compute Savings Plans はインスタンスファミリー・サイズ・AZ・リージョン・OS の変更に加え、EC2 から AWS Fargate や AWS Lambda への移行にも自動的に割引が適用される最も柔軟な割引モデルです。"}, {"id": 15, "domain": 3, "multi": false, "text": "ある企業は、動画レンダリングの夜間バッチ処理を EC2 上で実行しています。処理は中断されてもチェックポイントから再開できるステートレス設計であり、完了時刻にも柔軟性があります。最もコスト効率の高い EC2 購入オプションはどれですか？", "options": ["オンデマンドインスタンス", "スポットインスタンス", "Dedicated Hosts（専有ホスト）", "標準リザーブドインスタンス"], "answer": [1], "explanation": "スポットインスタンスは AWS の余剰キャパシティをオンデマンド比最大 90% 割引で利用でき、中断を許容できるバッチ処理やチェックポイント再開可能なワークロードに最もコスト効率が高い選択肢です。"}]}};
+let currentExamKey = "SAA-C03";
+let state = null;
+let timerHandle = null;
+
+const $ = (id) => document.getElementById(id);
+
+function loadExamMeta(key) {
+  currentExamKey = key;
+  const ex = EXAMS[key];
+  $("hdr-code").textContent = ex.code;
+  $("hdr-title").textContent = ex.title;
+  $("start-heading").textContent = ex.shortTitle;
+  $("meta-count").textContent = `${ex.questions.length} 問`;
+  $("meta-time").textContent = `${ex.durationMinutes} 分`;
+  $("meta-pass").textContent = `${ex.passingScore} / 1,000`;
+  document.querySelectorAll(".exam-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.exam === key);
+  });
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startExam() {
+  const ex = EXAMS[currentExamKey];
+  const mode = document.querySelector('input[name="examMode"]:checked').value;
+  const doShuffle = $("opt-shuffle").checked;
+  const questions = doShuffle ? shuffle(ex.questions) : ex.questions.slice();
+  state = {
+    exam: ex,
+    mode,
+    questions,
+    index: 0,
+    answers: {},
+    flags: new Set(),
+    struck: {},
+    checkedStudy: new Set(),
+    filter: "all",
+    remainingSec: ex.durationMinutes * 60,
+    startTime: Date.now(),
+  };
+
+  $("start-screen").classList.add("hidden");
+  $("result-screen").classList.add("hidden");
+  $("exam-workspace").classList.remove("hidden");
+  $("exam-footer").classList.remove("hidden");
+  $("exam-status-bar").classList.remove("hidden");
+  $("hdr-mode").textContent = mode === "study" ? "学習モード" : "本番試験モード";
+
+  clearInterval(timerHandle);
+  updateTimerUI();
+  timerHandle = setInterval(() => {
+    state.remainingSec--;
+    updateTimerUI();
+    if (state.remainingSec <= 0) {
+      clearInterval(timerHandle);
+      finishExam();
+    }
+  }, 1000);
+
+  renderQuestion();
+  renderNav();
+}
+
+function updateTimerUI() {
+  const el = $("hdr-timer");
+  el.textContent = formatTime(Math.max(0, state.remainingSec));
+  el.classList.toggle("warning", state.remainingSec <= 300);
+}
+
+function isAnswered(qid) {
+  const a = state.answers[qid];
+  return Array.isArray(a) && a.length > 0;
+}
+
+function isCorrect(q) {
+  const user = (state.answers[q.id] || []).slice().sort((a,b) => a - b);
+  const ans = q.answer.slice().sort((a,b) => a - b);
+  return user.length === ans.length && user.every((v, i) => v === ans[i]);
+}
+
+function renderQuestion() {
+  const q = state.questions[state.index];
+  const total = state.questions.length;
+  $("hdr-progress").textContent = `問 ${state.index + 1} / ${total}`;
+  $("q-number").textContent = `問 ${state.index + 1}`;
+  $("q-domain").textContent = state.exam.domains[q.domain];
+  const multiBadge = $("q-multi-badge");
+  if (q.multi) {
+    multiBadge.textContent = `${q.answer.length} つ選択`;
+    multiBadge.classList.remove("hidden");
+  } else {
+    multiBadge.classList.add("hidden");
+  }
+  $("q-text").textContent = q.text;
+
+  const list = $("options-list");
+  list.innerHTML = "";
+  const selected = state.answers[q.id] || [];
+  const struckSet = state.struck[q.id] || new Set();
+  const revealed = state.mode === "study" && state.checkedStudy.has(q.id);
+  const letters = ["A", "B", "C", "D", "E", "F"];
+
+  q.options.forEach((opt, idx) => {
+    const row = document.createElement("div");
+    row.className = "option-row";
+
+    const label = document.createElement("label");
+    label.className = "option-label";
+    if (struckSet.has(idx)) label.classList.add("struck");
+    if (revealed) {
+      if (q.answer.includes(idx)) label.classList.add("correct");
+      else if (selected.includes(idx)) label.classList.add("incorrect");
+    }
+
+    const input = document.createElement("input");
+    input.type = q.multi ? "checkbox" : "radio";
+    input.name = `q_${q.id}`;
+    input.value = String(idx);
+    input.checked = selected.includes(idx);
+    input.addEventListener("change", () => {
+      if (q.multi) {
+        const next = new Set(state.answers[q.id] || []);
+        if (input.checked) next.add(idx); else next.delete(idx);
+        state.answers[q.id] = Array.from(next);
+      } else {
+        state.answers[q.id] = [idx];
+      }
+      renderNav();
+    });
+
+    const keySpan = document.createElement("span");
+    keySpan.className = "option-key";
+    keySpan.textContent = `${letters[idx]}.`;
+
+    const txtSpan = document.createElement("span");
+    txtSpan.textContent = opt;
+
+    label.append(input, keySpan, txtSpan);
+
+    const strikeBtn = document.createElement("button");
+    strikeBtn.type = "button";
+    strikeBtn.className = "strike-btn";
+    strikeBtn.title = "消去法（打ち消し線の切替）";
+    strikeBtn.setAttribute("aria-label", `選択肢 ${letters[idx]} の打ち消し線を切り替え`);
+    strikeBtn.textContent = "S";
+    strikeBtn.addEventListener("click", () => {
+      if (!state.struck[q.id]) state.struck[q.id] = new Set();
+      if (state.struck[q.id].has(idx)) state.struck[q.id].delete(idx);
+      else state.struck[q.id].add(idx);
+      renderQuestion();
+    });
+
+    row.append(label, strikeBtn);
+    list.append(row);
+  });
+
+  // Study mode controls
+  const studyCtrl = $("study-controls");
+  const fb = $("study-feedback");
+  if (state.mode === "study") {
+    studyCtrl.classList.remove("hidden");
+    if (revealed) {
+      const ok = isCorrect(q);
+      const ansLetters = q.answer.map((i) => letters[i]).join(", ");
+      fb.className = `study-feedback ${ok ? "ok" : "ng"}`;
+      fb.innerHTML = `<strong>${ok ? "正解！" : "不正解"}（正解: ${ansLetters}）</strong><div style="margin-top:0.35rem;">${q.explanation}</div>`;
+      fb.classList.remove("hidden");
+    } else {
+      fb.classList.add("hidden");
+    }
+  } else {
+    studyCtrl.classList.add("hidden");
+    fb.classList.add("hidden");
+  }
+
+  // Footer state
+  $("btn-prev").disabled = state.index === 0;
+  $("btn-next").textContent = state.index === total - 1 ? "終了確認へ →" : "次の問題 →";
+  const flagBtn = $("btn-flag");
+  const flagged = state.flags.has(q.id);
+  flagBtn.classList.toggle("active", flagged);
+  flagBtn.textContent = flagged ? "⚑ フラグ解除" : "⚑ 見直しフラグ";
+}
+
+function renderNav() {
+  const grid = $("nav-grid");
+  grid.innerHTML = "";
+  let answeredCount = 0;
+  state.questions.forEach((q, idx) => {
+    const ans = isAnswered(q.id);
+    if (ans) answeredCount++;
+    const flagged = state.flags.has(q.id);
+    if (state.filter === "unanswered" && ans) return;
+    if (state.filter === "flagged" && !flagged) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-cell";
+    if (ans) btn.classList.add("answered");
+    if (idx === state.index) btn.classList.add("current");
+    if (flagged) btn.classList.add("flagged");
+    btn.textContent = String(idx + 1);
+    btn.setAttribute("aria-label", `問 ${idx + 1} へ移動`);
+    btn.addEventListener("click", () => {
+      state.index = idx;
+      renderQuestion();
+      renderNav();
+    });
+    grid.append(btn);
+  });
+  $("nav-answered-count").textContent = `${answeredCount} / ${state.questions.length} 回答済`;
+}
+
+function openFinishDialog() {
+  const total = state.questions.length;
+  const answered = state.questions.filter((q) => isAnswered(q.id)).length;
+  const unanswered = total - answered;
+  const flagged = state.flags.size;
+  $("finish-dialog-summary").textContent =
+    `回答済: ${answered} / ${total} 問（未回答: ${unanswered} 問、見直しフラグ: ${flagged} 問）。採点画面へ進みますか？`;
+  $("finish-dialog").showModal();
+}
+
+function finishExam() {
+  clearInterval(timerHandle);
+  $("exam-workspace").classList.add("hidden");
+  $("exam-footer").classList.add("hidden");
+  $("exam-status-bar").classList.add("hidden");
+  $("result-screen").classList.remove("hidden");
+
+  const total = state.questions.length;
+  const correctCount = state.questions.filter(isCorrect).length;
+  const scaledScore = Math.round(100 + (correctCount / total) * 900);
+  const passed = scaledScore >= state.exam.passingScore;
+  const elapsedSec = Math.round((Date.now() - state.startTime) / 1000);
+
+  const hero = $("score-hero");
+  hero.className = `score-hero ${passed ? "pass" : "fail"}`;
+  $("result-status-label").textContent = passed ? "合格ライン達成 (PASS)" : "不合格 (FAIL — 復習して再挑戦しましょう)";
+  $("result-score").textContent = `${scaledScore} / 1,000`;
+  $("result-detail").textContent =
+    `正答数: ${correctCount} / ${total} 問（${Math.round((correctCount/total)*100)}%） | 合格基準: ${state.exam.passingScore} | 所要時間: ${formatTime(elapsedSec)}`;
+
+  // Domain breakdown
+  const domBox = $("domain-breakdown");
+  domBox.innerHTML = "";
+  state.exam.domains.forEach((dName, dIdx) => {
+    const qs = state.questions.filter((q) => q.domain === dIdx);
+    const ok = qs.filter(isCorrect).length;
+    const pct = qs.length ? Math.round((ok / qs.length) * 100) : 0;
+    const row = document.createElement("div");
+    row.className = "domain-bar-row";
+    row.innerHTML = `
+      <div class="domain-bar-label"><span>${dName}</span><span>${ok} / ${qs.length} 問 (${pct}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    `;
+    domBox.append(row);
+  });
+
+  renderReview(false);
+}
+
+function renderReview(wrongOnly) {
+  $("rev-all").classList.toggle("active", !wrongOnly);
+  $("rev-wrong").classList.toggle("active", wrongOnly);
+  const box = $("review-list");
+  box.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  state.questions.forEach((q, idx) => {
+    const ok = isCorrect(q);
+    if (wrongOnly && ok) return;
+    const userSel = (state.answers[q.id] || []).slice().sort((a,b) => a - b);
+    const userStr = userSel.length ? userSel.map((i) => `${letters[i]}. ${q.options[i]}`).join(" / ") : "未回答";
+    const ansStr = q.answer.map((i) => `${letters[i]}. ${q.options[i]}`).join(" / ");
+    const item = document.createElement("article");
+    item.className = `review-item ${ok ? "ok" : "ng"}`;
+    item.innerHTML = `
+      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+        <strong>問 ${idx + 1} — ${ok ? "✓ 正解" : "✕ 不正解"}</strong>
+        <span class="pill">${state.exam.domains[q.domain]}</span>
+      </div>
+      <p style="margin:0.35rem 0 0.65rem;">${q.text}</p>
+      <div style="font-size:0.88rem; margin-bottom:0.25rem;"><strong>あなたの解答:</strong> ${userStr}</div>
+      <div style="font-size:0.88rem; color:var(--success); margin-bottom:0.5rem;"><strong>正解:</strong> ${ansStr}</div>
+      <div style="font-size:0.88rem; background:var(--bg); padding:0.7rem; border-radius:6px;"><strong>解説:</strong> ${q.explanation}</div>
+    `;
+    box.append(item);
+  });
+  if (!box.children.length) {
+    box.innerHTML = '<p style="color:var(--success); font-weight:700;">不正解の問題はありません！全問正解です。</p>';
+  }
+}
+
+// Event wiring
+$("btn-start").addEventListener("click", startExam);
+$("btn-prev").addEventListener("click", () => {
+  if (state.index > 0) { state.index--; renderQuestion(); renderNav(); }
+});
+$("btn-next").addEventListener("click", () => {
+  if (state.index < state.questions.length - 1) { state.index++; renderQuestion(); renderNav(); }
+  else openFinishDialog();
+});
+$("btn-flag").addEventListener("click", () => {
+  const qid = state.questions[state.index].id;
+  if (state.flags.has(qid)) state.flags.delete(qid);
+  else state.flags.add(qid);
+  renderQuestion();
+  renderNav();
+});
+$("btn-check-study").addEventListener("click", () => {
+  state.checkedStudy.add(state.questions[state.index].id);
+  renderQuestion();
+});
+$("btn-open-finish").addEventListener("click", openFinishDialog);
+$("finish-dialog").addEventListener("close", (e) => {
+  const val = e.target.returnValue;
+  e.target.returnValue = "";
+  if (val === "submit") finishExam();
+});
+$("btn-retry").addEventListener("click", () => {
+  $("result-screen").classList.add("hidden");
+  $("start-screen").classList.remove("hidden");
+});
+$("rev-all").addEventListener("click", () => renderReview(false));
+$("rev-wrong").addEventListener("click", () => renderReview(true));
+document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.filter = btn.dataset.filter;
+    document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+    renderNav();
+  });
+});
+document.querySelectorAll(".exam-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    clearInterval(timerHandle);
+    $("exam-workspace").classList.add("hidden");
+    $("exam-footer").classList.add("hidden");
+    $("exam-status-bar").classList.add("hidden");
+    $("result-screen").classList.add("hidden");
+    $("start-screen").classList.remove("hidden");
+    loadExamMeta(btn.dataset.exam);
+  });
+});
+
+loadExamMeta(currentExamKey);
+</script>
+</body>
+</html>
